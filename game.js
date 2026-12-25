@@ -16,7 +16,7 @@ function gameLoop()  {
     playerVelocityY += gravity;
     playerY += playerVelocityY;
 
-    if (playerY + playerSize > canvas.height) {
+    if (playerY + playerSize >= canvas.height -2) {
         playerY = canvas.height - playerSize;
         playerVelocityY = 0;
         isGrounded = true;
@@ -37,7 +37,7 @@ function jump() {
 }
 
 document.addEventListener("keydown", function(event) {
-    if (event.code === "Space") {
+    if (event.code === "Space" || event.code === "KeyW" || event.code === "ArrowUp") {
         jump();
     }
 });
