@@ -55,7 +55,7 @@ function gameLoop()  {
 }
 
 function jump() {
-    playerY -= 50;
+    playerY = -20;
 }
 
 function moveLeft() {
