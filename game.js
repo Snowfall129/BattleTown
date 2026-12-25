@@ -6,6 +6,7 @@ let playerY = 620;
 const playerSize = 30;
 const playerSpeed = 7;
 let movingLeft = false;
+let movingRight = false;
 
 const platforms = [
     { x: 250, y: 600, width: 180, height: 18 }
