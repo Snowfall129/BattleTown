@@ -9,7 +9,7 @@ let movingLeft = false;
 let movingRight = false; 
 
 let playerVelocityY = 0;
-const gravity = 0.7;
+const gravity = 1;
 
 let isGrounded = false;
 
@@ -24,7 +24,7 @@ function gameLoop()  {
         playerVelocityY = 0
     }
 
-    if (playerY + playerSize >= canvas.height - 7) {
+    if (playerY + playerSize >= canvas.height - 10) {
         playerY = canvas.height - playerSize;
         playerVelocityY = 0;
         isGrounded = true;
