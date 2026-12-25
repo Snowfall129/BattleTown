@@ -9,7 +9,7 @@ let movingLeft = false;
 let movingRight = false; 
 
 let playerVelocityY = 0;
-const gravity = 0.6;
+const gravity = 0.8;
 
 let isGrounded = false;
 
@@ -55,7 +55,10 @@ function gameLoop()  {
 }
 
 function jump() {
-    playerVelocityY = -20;
+    if (isGrounded) {
+        playerVelocityY = -10;
+        isGrounded = false;
+    }
 }
 
 function moveLeft() {
