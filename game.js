@@ -9,7 +9,7 @@ let movingLeft = false;
 let movingRight = false; 
 
 let playerVelocityY = 0;
-const gravity = 1;
+const gravity = 1.3;
 
 let isGrounded = false;
 
@@ -56,7 +56,7 @@ function gameLoop()  {
 
 function jump() {
     if (isGrounded) {
-        playerVelocityY = -10;
+        playerVelocityY = -12;
         isGrounded = false; 
     }
 }
@@ -71,7 +71,7 @@ function moveRight() {
 
 document.addEventListener("keydown", function(event) {
     if (event.code === "Space" || event.code === "KeyW" || event.code === "ArrowUp") {
-        jump();
+        jump = true; 
     }
     if (event.code === "KeyA" || event.code === "ArrowLeft") {
         movingLeft = true;
@@ -88,6 +88,10 @@ document.addEventListener("keyup", function(event) {
     
     if (event.code === "KeyD" || event.code === "ArrowRight") {
         movingRight = false;
+    }
+
+    if (event.code === "Space" || event.code === "KeyW" || event.code === "ArrowUp") {
+        jump = false;
     }
 });
 
