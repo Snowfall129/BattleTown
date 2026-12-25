@@ -7,3 +7,4 @@ const playerSize = 50;
 
 ctx.fillStyle = "blue";
 ctx.fillRect(playerX, playerY, playerSize, playerSize);
+
