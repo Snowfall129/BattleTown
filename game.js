@@ -8,13 +8,18 @@ const playerSize = 30;
 let playerVelocityY = 0;
 const gravity = 0.5;
 
+let isGrounded = false;
+
 function gameLoop()  {
+    isGrounded = false;
+
     playerVelocityY += gravity;
     playerY += playerVelocityY;
 
     if (playerY + playerSize > canvas.height) {
         playerY = canvas.height - playerSize;
         playerVelocityY = 0;
+        isGrounded = true;
     }
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -23,5 +28,18 @@ function gameLoop()  {
 
     requestAnimationFrame(gameLoop);
 }
+
+function jump() {
+    if (isGrounded) {
+        playerVelocityY = -10;
+        isGrounded = false; 
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.code === "Space") {
+        jump();
+    }
+});
 
 gameLoop(); 
