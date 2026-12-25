@@ -20,8 +20,24 @@ let isGrounded = false;
 function gameLoop()  {
     isGrounded = false;
 
+    const previousPlayerY = playerY;
+
     playerVelocityY += gravity;
     playerY += playerVelocityY;
+
+    for (const platform of platforms) {
+        if (
+            playerVelocityY > 0 &&
+            previousPlayerY + playerSize <= platform.y &&
+            playerY + playerSize >= platform.y &&
+            playerX + playerSize > platform.x  &&
+            playerX < platform.x + platform.width
+        ) {
+            playerY = platform.y - playerSize;
+            playerVelocityY = 0;
+            isGrounded = true;
+        }
+    }
 
     if (playerY < 0) {
         playerY = 0;
