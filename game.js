@@ -48,7 +48,7 @@ function gameLoop()  {
     }
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "blue";
+    ctx.fillStyle = "white";
     ctx.fillRect(playerX, playerY, playerSize, playerSize);
 
     requestAnimationFrame(gameLoop);
