@@ -4,7 +4,7 @@ const ctx = canvas.getContext("2d");
 let playerX = 100;
 let playerY = 620;
 const playerSize = 30;
-const playerSpeed = 10;
+const playerSpeed = 5;
 let movingLeft = false;
 let movingRight = false; 
 
@@ -19,11 +19,17 @@ function gameLoop()  {
     playerVelocityY += gravity;
     playerY += playerVelocityY;
 
+    if (playerY < 0) {
+        playerY = 0;
+        playerVelocityY = 0
+    }
+
     if (playerY + playerSize >= canvas.height - 4) {
         playerY = canvas.height - playerSize;
         playerVelocityY = 0;
         isGrounded = true;
     }
+
 
     if (movingLeft) {
         playerX -= playerSpeed 
@@ -31,6 +37,14 @@ function gameLoop()  {
 
     if (movingRight) {
         playerX += playerSpeed
+    }
+
+    if (playerX < 0) {
+        playerX = 0;
+    }
+
+    if (playerX + playerSize > canvas.width) {
+        playerX = canvas.width - playerSize;
     }
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -78,3 +92,4 @@ document.addEventListener("keyup", function(event) {
 });
 
 gameLoop(); 
+
