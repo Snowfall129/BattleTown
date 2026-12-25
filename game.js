@@ -9,7 +9,7 @@ let movingLeft = false;
 let movingRight = false; 
 
 let playerVelocityY = 0;
-const gravity = 0.8;
+const gravity = 0.6;
 
 let isGrounded = false;
 
