@@ -20,22 +20,59 @@ let isGrounded = false;
 function gameLoop()  {
     isGrounded = false;
 
+    const previousPlayerX = playerX;
     const previousPlayerY = playerY;
 
     playerVelocityY += gravity;
     playerY += playerVelocityY;
 
     for (const platform of platforms) {
-        if (
-            playerVelocityY > 0 &&
+        
+        const overlapsX =
+            playerX + playerSize > platform.x &&
+            playerX < platform.x + platform.width;
+
+        const overlapsY =
+            playerY + playerSize > platform.y &&
+            playerY < platform.y + platform.height;
+
+        if ( 
+            overlapsX && 
+            playerVelocityY >= 0 &&
             previousPlayerY + playerSize <= platform.y &&
-            playerY + playerSize >= platform.y &&
-            playerX + playerSize > platform.x  &&
-            playerX < platform.x + platform.width
+            playerY + playerSize >= platform.y
         ) {
             playerY = platform.y - playerSize;
             playerVelocityY = 0;
             isGrounded = true;
+        }
+
+        else if (
+            overlapsX &&
+            playerVelocityY < 0 &&
+            previousPlayerY >= platform.y + platform.height &&
+            playerY <= platform.y + platform.height
+        ) {
+            playerY = platform.y + platform.height;
+            playerVelocityY = 0;
+        }
+
+        else if (
+            overlapsY &&
+            movingRight &&
+            previousPlayerX + playerSize <= platform.x &&
+            playerX + playerSize >= platform.x
+        ) {
+            playerX = platform.x - playerSize;
+        }
+
+        else if (
+            overlapsY &&
+            movingLeft  &&
+            previousPlayerX >= platform.x + platform.width &&
+            playerX <= platform.x + platform.width
+        ) {
+            playerX = platform.x + platform.width;
         }
     }
 
@@ -82,7 +119,7 @@ function gameLoop()  {
 
 function jump() {
     if (isGrounded) {
-        playerVelocityY = -15;
+        playerVelocityY = -12;
         isGrounded = false;
     }
 }
