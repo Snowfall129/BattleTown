@@ -4,12 +4,12 @@ const ctx = canvas.getContext("2d");
 let playerX = 100;
 let playerY = 620;
 const playerSize = 30;
-const playerSpeed = 6;
+const playerSpeed = 7;
 let movingLeft = false;
 let movingRight = false; 
 
 let playerVelocityY = 0;
-const gravity = 0.5;
+const gravity = 0.7;
 
 let isGrounded = false;
 
@@ -24,7 +24,7 @@ function gameLoop()  {
         playerVelocityY = 0
     }
 
-    if (playerY + playerSize >= canvas.height - 5) {
+    if (playerY + playerSize >= canvas.height - 7) {
         playerY = canvas.height - playerSize;
         playerVelocityY = 0;
         isGrounded = true;
