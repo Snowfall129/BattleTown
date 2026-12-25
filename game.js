@@ -4,7 +4,7 @@ const ctx = canvas.getContext("2d");
 let playerX = 100;
 let playerY = 620;
 const playerSize = 30;
-const playerSpeed = 5;
+const playerSpeed = 10;
 let moingLeft = false;
 let movingRight = false; 
 
