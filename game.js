@@ -71,8 +71,6 @@ function moveRight() {
 
 document.addEventListener("keydown", function(event) {
 
-    console.log("Jump pressed". isGrounded);
-    
     if (event.code === "Space" || event.code === "KeyW" || event.code === "ArrowUp") {
         jump(); 
     }
