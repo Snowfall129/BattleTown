@@ -26,6 +26,14 @@ function gameLoop()  {
     playerVelocityY += gravity;
     playerY += playerVelocityY;
 
+    if (movingLeft) {
+        playerX -= playerSpeed 
+    }
+
+    if (movingRight) {
+        playerX += playerSpeed
+    }
+
     for (const platform of platforms) {
         
         const overlapsX =
@@ -85,15 +93,6 @@ function gameLoop()  {
         playerY = canvas.height - playerSize;
         playerVelocityY = 0;
         isGrounded = true;
-    }
-
-
-    if (movingLeft) {
-        playerX -= playerSpeed 
-    }
-
-    if (movingRight) {
-        playerX += playerSpeed
     }
 
     if (playerX < 0) {
