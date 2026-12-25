@@ -5,7 +5,7 @@ let playerX = 100;
 let playerY = 620;
 const playerSize = 30;
 const playerSpeed = 10;
-let moingLeft = false;
+let movingLeft = false;
 let movingRight = false; 
 
 let playerVelocityY = 0;
@@ -23,6 +23,14 @@ function gameLoop()  {
         playerY = canvas.height - playerSize;
         playerVelocityY = 0;
         isGrounded = true;
+    }
+
+    if (movingLeft) {
+        playerX -= playerSpeed 
+    }
+
+    if (movingRight) {
+        playerX += playerSpeed
     }
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -51,17 +59,21 @@ document.addEventListener("keydown", function(event) {
     if (event.code === "Space" || event.code === "KeyW" || event.code === "ArrowUp") {
         jump();
     }
-});
-
-document.addEventListener("keydown", function(event) {
     if (event.code === "KeyA" || event.code === "ArrowLeft") {
-        moveLeft();
+        movingLeft = true;
+    }
+    if (event.code === "KeyD" || event.code === "ArrowRight") {
+        movingRight = true;
     }
 });
 
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keyup", function(event) {
+    if (event.code === "KeyA" || event.code === "ArrowLeft") {
+        movingLeft = false;
+    }
+    
     if (event.code === "KeyD" || event.code === "ArrowRight") {
-        moveRight();
+        movingRight = false;
     }
 });
 
