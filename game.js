@@ -66,7 +66,7 @@ function gameLoop()  {
 
 function jump() {
     if (isGrounded) {
-        playerVelocityY = -10;
+        playerVelocityY = -12;
         isGrounded = false;
     }
 }
