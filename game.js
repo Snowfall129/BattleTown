@@ -2,9 +2,26 @@ const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
 const playerX = 200;
-const playerY = 600;
-const playerSize = 50;
+let playerY = 650;
+const playerSize = 30;
 
-ctx.fillStyle = "blue";
-ctx.fillRect(playerX, playerY, playerSize, playerSize);
+let playerVelocityY = 0;
+const gravity = 0.5;
 
+function gameLoop()  {
+    playerVelocityY += gravity;
+    playerY += playerVelocityY;
+
+    if (playerY + playerSize > canvas.height) {
+        playerY = canvas.height - playerSize;
+        playerVelocityY = 0;
+    }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "blue";
+    ctx.fillRect(playerX, playerY, playerSize, playerSize);
+
+    requestAnimationFrame(gameLoop);
+}
+
+gameLoop(); 
