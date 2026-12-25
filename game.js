@@ -6,7 +6,10 @@ let playerY = 620;
 const playerSize = 30;
 const playerSpeed = 7;
 let movingLeft = false;
-let movingRight = false; 
+
+const platforms = [
+    { x: 250, y: 600, width: 180, height: 18 }
+];
 
 let playerVelocityY = 0;
 const gravity = 0.6;
@@ -50,6 +53,12 @@ function gameLoop()  {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = "white";
     ctx.fillRect(playerX, playerY, playerSize, playerSize);
+
+    ctx.fillStyle = "#46517d";
+
+    for (const platform of platforms) {
+        ctx.fillRect( platform.x, platform.y, platform.width, platform.height );
+    }
 
     requestAnimationFrame(gameLoop);
 }
