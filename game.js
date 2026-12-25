@@ -70,8 +70,10 @@ function moveRight() {
 }
 
 document.addEventListener("keydown", function(event) {
+
+    console.log("Jump pressed". isGrounded);
+    
     if (event.code === "Space" || event.code === "KeyW" || event.code === "ArrowUp") {
-        console.log("Jump pressed". isGrounded);
         jump(); 
     }
     if (event.code === "KeyA" || event.code === "ArrowLeft") {
