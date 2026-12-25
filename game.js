@@ -71,7 +71,7 @@ function moveRight() {
 
 document.addEventListener("keydown", function(event) {
     if (event.code === "Space" || event.code === "KeyW" || event.code === "ArrowUp") {
-        jump = true; 
+        jump(); 
     }
     if (event.code === "KeyA" || event.code === "ArrowLeft") {
         movingLeft = true;
@@ -88,10 +88,6 @@ document.addEventListener("keyup", function(event) {
     
     if (event.code === "KeyD" || event.code === "ArrowRight") {
         movingRight = false;
-    }
-
-    if (event.code === "Space" || event.code === "KeyW" || event.code === "ArrowUp") {
-        jump = false;
     }
 });
 
