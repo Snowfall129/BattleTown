@@ -24,7 +24,7 @@ function gameLoop()  {
         playerVelocityY = 0
     }
 
-    if (playerY + playerSize >= canvas.height - 10) {
+    if (playerY + playerSize >= canvas.height) {
         playerY = canvas.height - playerSize;
         playerVelocityY = 0;
         isGrounded = true;
