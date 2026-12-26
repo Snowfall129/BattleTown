@@ -41,66 +41,16 @@ const platforms = [
 
     { x: 0, y: 325, width: 345, height: 18 },
 
-    // sixth platform
+    // sixth platform 
 
-    { x: 750, y: 120, width: 155, height: 18 },
-
-    // seventh platform
-
-    { x: 435, y: 85, width: 180, height: 18 }
-
-    // eigth platform
-
-    // connect to html canvas
-
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
-
-// start position & settings 
-
-let playerX = 100;
-let playerY = 620;
-const playerSize = 30;
-const playerSpeed = 7;
-
-// keeb pressing stats
-
-let movingLeft = false;
-let movingRight = false;
-
-// platforms location & size
-
-const platforms = [
-    // first platform
-
-    { x: 400, y: 615, width: 270, height: 18 },
-
-    // second platform
-
-    { x: 125, y: 530, width: 260, height: 18 },
-
-    // third platform
-
-    { x: 570, y: 465, width: 430, height: 18 },
-
-    // fourth platform
-
-    { x: 390, y: 405, width: 180, height: 18 },
-
-    // fifth platform
-
-    { x: 0, y: 325, width: 345, height: 18 },
-
-    // sixth platform
-
-    { x: 750, y: 120, width: 155, height: 18 },
+    { x: 350, y: 250, width: 230, height: 18 },
 
     // seventh platform
 
-    { x: 435, y: 85, width: 180, height: 18 },
+    { x: 750, y: 120, width: 155, height: 18 },
 
-    // eighth platform
-    
+    // eight platform
+
     { x: 435, y: 85, width: 180, height: 18 }
 
 ];
