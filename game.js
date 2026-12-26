@@ -58,10 +58,10 @@ const platforms = [
 // level exit portal
 
 const portal = {
-    x: 460,
-    y: 35,
-    width: 80,
-    height: 50
+    x: 480,
+    y: 45,
+    width: 40,
+    height: 40
 };
 
 // gravity and vertical movement
