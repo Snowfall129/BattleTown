@@ -3,6 +3,11 @@
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
+// start level & portal settings
+
+let currentLevel = 1;
+let portalUsed = false;
+
 // start position & settings 
 
 let playerX = 100;
@@ -55,6 +60,10 @@ const platforms = [
 
 ];
 
+// active platforms
+
+let activePlatforms = platforms;
+
 // level exit portal
 
 const portal = {
@@ -103,7 +112,7 @@ function gameLoop()  {
 
     // platform interaction
 
-    for (const platform of platforms) {
+    for (const platform of activePlatforms) {
 
         // check for horizontal overlap
         
@@ -165,6 +174,26 @@ function gameLoop()  {
         }
     }
 
+    // check if player touch portal
+
+    if (
+        !portalUsed &&
+        currentLevel === 1 &&
+        playerX + playerSize > portal.x &&
+        playerX < portal.x + portal.width &&
+        playerY + playerSize > portal.y &&
+        playerY < portal.y + portal.height
+    ) {
+        portalUsed = true;
+        currentLevel = 2;
+        activePlatforms = level2Platforms;
+
+        // move player to level 2 
+        playerX = 100;
+        playerY = 580;
+        playerVelocityY = 0;
+    }
+
     // keep player inside top & bottom of canvas
 
     if (playerY < 0) {
@@ -201,7 +230,7 @@ function gameLoop()  {
 
     ctx.fillStyle = "#46517d";
 
-    for (const platform of platforms) {
+    for (const platform of activePlatforms) {
         ctx.fillRect( platform.x, platform.y, platform.width, platform.height );
     }
 
