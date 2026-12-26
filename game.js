@@ -15,10 +15,30 @@ const playerSpeed = 7;
 let movingLeft = false;
 let movingRight = false;
 
-// platform location & size
+// platforms location & size
 
 const platforms = [
-    { x: 250, y: 600, width: 180, height: 18 }
+
+    // first platform
+
+    { x: 250, y: 600, width: 180, height: 18 },
+
+    // second platform
+
+    { x: 480, y: 520, width: 160, height: 18 },
+
+    // third platform
+
+    { x: 250, y: 430, width: 140, height: 18 },
+
+    // fourth platform
+
+    { x: 50, y: 340, width: 160, height: 18 },
+
+    // fifth platform
+
+    { x: 350, y: 250, width: 180, height: 18 }
+    
 ];
 
 // gravity and vertical movement
