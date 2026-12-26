@@ -368,7 +368,7 @@ function gameLoop()  {
         // find direction 
 
         const dx = playerX + playerSize / 2 - (turret.x + turret.width / 2);
-        const dy = playerY + playerSize / 2 - (turret.x + turret.height / 2);
+        const dy = playerY + playerSize / 2 - (turret.y + turret.height / 2);
 
         // calc distance
 
