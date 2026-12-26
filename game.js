@@ -243,8 +243,6 @@ function gameLoop()  {
     // check if player touch portal
 
     if (
-        !portalUsed &&
-        currentLevel === 1 &&
         playerX + playerSize > portal.x &&
         playerX < portal.x + portal.width &&
         playerY + playerSize > portal.y &&
