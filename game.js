@@ -277,7 +277,6 @@ function gameLoop()  {
 
         else if (currentLevel === 2) {
             currentLevel = 3;
-            console.log("lvl 3");
             activePlatforms = level3Platforms;
         }
 
@@ -381,8 +380,8 @@ function gameLoop()  {
             x: turret.x + turret.width / 2,
             y: turret.y + turret.height / 2,
             radius: 4,
-            speedX: (dx / distance) * 4,
-            speedY: (dy / distance) *  4
+            speedX: (dx / distance) * 7,
+            speedY: (dy / distance) *  7
         });
 
     }
