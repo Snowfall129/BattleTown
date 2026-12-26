@@ -93,7 +93,11 @@ const level2Platforms = [
 
     // seventh platform
 
-    { x: 410, y: 85, width: 180, height: 18 }
+    { x: 410, y: 85, width: 180, height: 18 },
+
+    // obstacle platform
+
+    { x: 80, y: 395, width: 250, height: 18 }
 
 ];
 
