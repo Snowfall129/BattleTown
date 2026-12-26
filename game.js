@@ -14,6 +14,15 @@ let playerY = 620;
 const playerSize = 30;
 const playerSpeed = 7;
 
+// hearts n health
+
+let playerHealth = 3;
+const maxHealth = 3
+
+// game aint over, boss
+
+let gameOver = false;
+
 // keeb pressing stats
 
 let movingLeft = false;
@@ -280,6 +289,10 @@ function gameLoop()  {
             activePlatforms = level3Platforms;
         }
 
+        // clear pellets when level change
+
+        pellets = [];
+
         // move player to next level
         playerX = 100;
         playerY = 580;
@@ -314,6 +327,18 @@ function gameLoop()  {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    // game over screen
+
+    if (gameOver) {
+        ctx.fillStyle = "white";
+        ctx.font = "48px Arial";
+        ctx.textAlign = "center";
+        ctx. fillText("GAME OVER", canvas.width / 2, canvas.height / 2);
+
+        requestAnimationFrame(gameLoop);
+        return;
+    }
+
     // shoot every 3 sec
 
     if (currentLevel === 2 && Date.now() - lastShotTime >= 1000) {
@@ -321,11 +346,36 @@ function gameLoop()  {
         lastShotTime = Date.now();
     }
 
-    // move pellets
+    // move pellets & check collisions
 
-    for (const pellet of pellets) {
+    for (i = pellets.length - 1; i >=0; i--) {
+        const pellet = pellets[i];
+
+        // move pellet
+
         pellet.x += pellet.speedX;
         pellet.y += pellet.speedY;
+
+        // find closest point on player
+
+        const closestX = Math.max(playerX, Math.min(pellet.x, playerX + playerSize));
+        const closestY = Math.max(playerY, Math.min(pellet.y, playerY + playerSize));
+
+        // calculate distance
+
+        if (dx * dx + dy * dy < pellet.radius * pellet.radius) {
+            playerHealth = Math.max(0, playerHealth - 1);
+
+            // gameover condition
+
+            if (playerHealth === 0) {
+                gameOver = true;
+            }
+
+            // remove pellet that hit
+
+            pellets.sprice(i, 1);
+        }
     }
 
     // draw player
@@ -390,6 +440,16 @@ function gameLoop()  {
 
     ctx.fillStyle = "White";
     ctx.fillRect(portal.x, portal.y, portal.width, portal.height);
+
+    // draw health hearts
+
+    ctx.fillStyle =  "White";
+
+    for (let i = 0; i < playerHealth; i++) {
+        ctx.beginPath();
+        ctx.arc(15 + i * 20, canvas.height - 10, 5, 0, Math.PI * 2);
+        ctx.fill(); 
+    }
 
     // continue game loop on next frame
 
