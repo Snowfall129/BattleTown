@@ -6,7 +6,6 @@ const ctx = canvas.getContext("2d");
 // start level & portal settings
 
 let currentLevel = 1;
-let portalUsed = false;
 
 // start position & settings 
 
@@ -248,14 +247,20 @@ function gameLoop()  {
         playerY + playerSize > portal.y &&
         playerY < portal.y + portal.height
     ) {
+
+        // to level 2
+
         if (currentLevel === 1) {
             
             currentLevel = 2;
             activePlatforms = level2Platforms;
         }
 
+        // to level 3 
+
         else if (currentLevel === 2) {
             currentLevel = 3;
+            console.log("lvl 3");
             activePlatforms = level3Platforms;
         }
 
