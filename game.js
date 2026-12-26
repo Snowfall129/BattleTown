@@ -31,19 +31,19 @@ const platforms = [
 
     // third platform
 
-    { x: 570, y: 465, width: 430, height: 18 },
+    { x: 570, y: 450, width: 430, height: 18 },
 
     // fourth platform
 
-    { x: 390, y: 405, width: 180, height: 18 },
+    { x: 390, y: 370, width: 180, height: 18 },
 
     // fifth platform
 
-    { x: 0, y: 325, width: 345, height: 18 },
+    { x: 0, y: 300, width: 345, height: 18 },
 
     // sixth platform 
 
-    { x: 350, y: 230, width: 230, height: 18 },
+    { x: 350, y: 210, width: 230, height: 18 },
 
     // seventh platform
 
