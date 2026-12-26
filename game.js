@@ -33,7 +33,7 @@ const platforms = [
 
     // fourth platform
 
-    { x: 39-, y: 405, width: 180, height: 18 },
+    { x: 390, y: 405, width: 180, height: 18 },
 
     // fifth platform
 
