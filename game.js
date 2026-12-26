@@ -21,31 +21,31 @@ const platforms = [
 
     // first platform
 
-    { x: 250, y: 610, width: 220, height: 18 },
+    { x: 400, y: 615, width: 270, height: 18 },
 
     // second platform
 
-    { x: 0, y: 520, width: 220, height: 18 },
+    { x: 125, y: 530, width: 260, height: 18 },
 
     // third platform
 
-    { x: 400, y: 460, width: 240, height: 18 },
+    { x: 570, y: 465, width: 430, height: 18 },
 
     // fourth platform
 
-    { x: 180, y: 385, width: 220, height: 18 },
+    { x: 39-, y: 405, width: 180, height: 18 },
 
     // fifth platform
 
-    { x: 400, y: 235, width: 240, height: 18 },
+    { x: 0, y: 325, width: 345, height: 18 },
 
     // sixth platform
 
-    { x: 700, y: 160, width: 180, height: 18 },
+    { x: 750, y: 120, width: 155, height: 18 },
 
     // seventh platform
 
-    { x: 420, y: 28535, width: 200, height: 18 }
+    { x: 435, y: 85, width: 180, height: 18 }
 
 ];
 
