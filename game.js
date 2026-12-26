@@ -77,19 +77,19 @@ const level2Platforms = [
 
     // third platform
 
-    { x: 650, y: 450, width: 550, height: 18 },
+    { x: 650, y: 450, width: 350, height: 18 },
 
     // fourth platform
 
-    { x: 400, y: 350, width: 200, height: 18 },
+    { x: 650, y: 390, width: 350, height: 18 },
 
     // fifth platform 
 
-    { x: 100, y: 260, width: 200, height: 18 },
+    { x: 680, y: 280, width: 200, height: 18 },
 
     // sixth platform
 
-    { x: 400, y: 170, width: 200, height: 18 },
+    { x: 100, y: 170, width: 200, height: 18 },
 
     // seventh platform
 
