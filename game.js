@@ -49,7 +49,7 @@ const platforms = [
 
     { x: 750, y: 120, width: 155, height: 18 },
 
-    // eight platform
+    // eighth platform
 
     { x: 435, y: 85, width: 180, height: 18 }
 
