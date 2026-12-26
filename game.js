@@ -328,6 +328,9 @@ function gameLoop()  {
     if (currentLevel === 2) {
         ctx.fillStyle = "#5e6ba1";
         ctx.fillRect(turret.x, turret.y, turret.width, turret.height);
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(turret.x, turret.y, turret.width, turret.height);
     }
 
     // draw portal
