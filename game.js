@@ -361,6 +361,9 @@ function gameLoop()  {
         const closestX = Math.max(playerX, Math.min(pellet.x, playerX + playerSize));
         const closestY = Math.max(playerY, Math.min(pellet.y, playerY + playerSize));
 
+        const dx = pellet.x - closestX;
+        const dy = pellet.y - closestY;
+
         // calculate distance
 
         if (dx * dx + dy * dy < pellet.radius * pellet.radius) {
