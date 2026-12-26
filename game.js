@@ -17,6 +17,8 @@ let movingRight = false;
 
 // platforms location & size
 
+// bug fix reload comment
+
 const platforms = [
 
     // first platform
