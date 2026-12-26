@@ -19,6 +19,11 @@ const playerSpeed = 7;
 let movingLeft = false;
 let movingRight = false;
 
+// turret pellet
+
+let pellets = [];
+let lastShotTime = Date.now();
+
 // platforms location & size
 
 // that one update code line once again
@@ -356,11 +361,6 @@ function gameLoop()  {
         ctx.lineWidth = 1;
         ctx.strokeRect(turret.x, turret.y, turret.width, turret.height);
     }
-
-    // turret pellet
-
-    let pellets = [];
-    let lastShotTime = Date.now();
 
     // shoot pellet to player
 
