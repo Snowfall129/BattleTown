@@ -101,31 +101,35 @@ const level3Platforms = [
 
     // first platform
 
-    { x: 100, y: 615, width: 200, height: 18 },
+    { x: 50, y: 615, width: 170, height: 18 },
 
     // second platform
 
-    { x: 400, y: 540, width: 200, height: 18 },
+    { x: 330, y: 550, width: 140, height: 18 },
 
     // third platform
 
-    { x: 700, y: 455, width: 200, height: 18 },
+    { x: 650, y: 475, width: 160, height: 18 },
 
     // fourth platform
 
-    { x: 450, y: 365, width: 200, height: 18 },
+    { x: 430, y: 390, width: 130, height: 18 },
 
     // fifth platform 
 
-    { x: 100, y: 280, width: 200, height: 18 },
+    { x: 120, y: 315, width: 150, height: 18 },
 
     // sixth platform
 
-    { x: 400, y: 190, width: 200, height: 18 },
+    { x: 380, y: 235, width: 130, height: 18 },
 
     // seventh platform
 
-    { x: 410, y: 85, width: 180, height: 18 }
+    { x: 700, y: 155, width: 150, height: 18 },
+
+    // eighth platform
+
+    { x: 430, y: 85, width: 180, height: 18 }
 
 ]
 
