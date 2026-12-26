@@ -377,7 +377,7 @@ function gameLoop()  {
 
             // remove pellet that hit
 
-            pellets.sprice(i, 1);
+            pellets.splice(i, 1);
         }
     }
 
