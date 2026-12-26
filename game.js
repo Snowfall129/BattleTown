@@ -121,7 +121,7 @@ const level3Platforms = [
 
     // sixth platform
 
-    { x: 380, y: 235, width: 130, height: 18 },
+    { x: 380, y: 235, width: 170, height: 18 },
 
     // seventh platform
 
