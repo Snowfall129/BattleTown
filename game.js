@@ -21,7 +21,7 @@ let movingRight = false;
 
 // platforms location & size
 
-// github please update my game
+// that one update code line once again
 
 const platforms = [
 
