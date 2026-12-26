@@ -316,7 +316,7 @@ function gameLoop()  {
 
     // shoot every 3 sec
 
-    if (currentLevel === 2 && Date.now() - lastShotTime >= 3000) {
+    if (currentLevel === 2 && Date.now() - lastShotTime >= 1000) {
         shootPellet();
         lastShotTime = Date.now();
     }
