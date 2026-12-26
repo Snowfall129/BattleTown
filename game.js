@@ -137,6 +137,10 @@ const level3Platforms = [
 
 ]
 
+// level 2 turret
+
+const turret = { x: 180, y: 385, width: 30, height: 30 };
+
 // level exit portal
 
 const portal = {
@@ -317,6 +321,13 @@ function gameLoop()  {
 
     for (const platform of activePlatforms) {
         ctx.fillRect( platform.x, platform.y, platform.width, platform.height );
+    }
+
+    // draw level 2 turret 
+
+    if (currentLevel === 2) {
+        ctx.fillStyle = "#5e6ba1";
+        ctx.fillRect(turret.x, turret.y, turret.width, turret.height);
     }
 
     // draw portal
