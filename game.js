@@ -64,6 +64,40 @@ const platforms = [
 
 let activePlatforms = platforms;
 
+// level 2 platforms
+
+const level2Platforms = [
+
+    // first platform
+
+    { x: 50, y: 615, width: 200, height: 18 },
+
+    // second platform
+
+    { x: 350, y: 530, width: 200, height: 18 },
+
+    // third platform
+
+    { x: 650, y: 445, width: 200, height: 18 },
+
+    // fourth platform
+
+    { x: 400, y: 350, width: 200, height: 18 },
+
+    // fifth platform 
+
+    { x: 100, y: 260, width: 200, height: 18 },
+
+    // sixth platform
+
+    { x: 400, y: 170, width: 200, height: 18 },
+
+    // seventh platform
+
+    { x: 410, y: 85, width: 180, height: 18 }
+
+];
+
 // level exit portal
 
 const portal = {
@@ -192,6 +226,7 @@ function gameLoop()  {
         playerX = 100;
         playerY = 580;
         playerVelocityY = 0;
+        isGrounded = false;
     }
 
     // keep player inside top & bottom of canvas
