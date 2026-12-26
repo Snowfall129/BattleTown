@@ -25,20 +25,20 @@ const platforms = [
 
     // second platform
 
-    { x: 480, y: 520, width: 160, height: 18 },
+    { x: 700, y: 520, width: 160, height: 18 },
 
     // third platform
 
-    { x: 250, y: 430, width: 140, height: 18 },
+    { x: 350, y: 430, width: 140, height: 18 },
 
     // fourth platform
 
-    { x: 50, y: 340, width: 160, height: 18 },
+    { x: 800, y: 340, width: 160, height: 18 },
 
     // fifth platform
 
-    { x: 350, y: 250, width: 180, height: 18 }
-    
+    { x: 150, y: 250, width: 180, height: 18 }
+
 ];
 
 // gravity and vertical movement
