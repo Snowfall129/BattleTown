@@ -22,7 +22,7 @@ let movingRight = false;
 
 // platforms location & size
 
-// bug fix reload comment
+// github please update my game
 
 const platforms = [
 
