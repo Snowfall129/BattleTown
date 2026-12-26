@@ -97,7 +97,7 @@ const level2Platforms = [
 
     // obstacle platform
 
-    { x: 80, y: 395, width: 250, height: 18 }
+    { x: 80, y: 385, width: 250, height: 18 }
 
 ];
 
