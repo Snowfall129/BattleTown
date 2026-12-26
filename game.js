@@ -98,6 +98,38 @@ const level2Platforms = [
 
 ];
 
+const level3Platforms = [
+
+    // first platform
+
+    { x: 100, y: 615, width: 200, height: 18 },
+
+    // second platform
+
+    { x: 400, y: 540, width: 200, height: 18 },
+
+    // third platform
+
+    { x: 700, y: 455, width: 200, height: 18 },
+
+    // fourth platform
+
+    { x: 450, y: 365, width: 200, height: 18 },
+
+    // fifth platform 
+
+    { x: 100, y: 280, width: 200, height: 18 },
+
+    // sixth platform
+
+    { x: 400, y: 190, width: 200, height: 18 },
+
+    // seventh platform
+
+    { x: 410, y: 85, width: 180, height: 18 }
+
+]
+
 // level exit portal
 
 const portal = {
@@ -218,11 +250,18 @@ function gameLoop()  {
         playerY + playerSize > portal.y &&
         playerY < portal.y + portal.height
     ) {
-        portalUsed = true;
-        currentLevel = 2;
-        activePlatforms = level2Platforms;
+        if (currentLevel === 1) {
+            
+            currentLevel = 2;
+            activePlatforms = level2Platforms;
+        }
 
-        // move player to level 2 
+        else if (currentLevel === 2) {
+            currentLevel = 3;
+            activePlatforms = level3Platforms;
+        }
+
+        // move player to next level
         playerX = 100;
         playerY = 580;
         playerVelocityY = 0;
