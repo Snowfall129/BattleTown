@@ -81,11 +81,11 @@ const level2Platforms = [
 
     // fourth platform
 
-    { x: 650, y: 320, width: 350, height: 18 },
+    { x: 650, y: 340, width: 350, height: 18 },
 
     // fifth platform 
 
-    { x: 400, y: 230, width: 280, height: 18 },
+    { x: 400, y: 250, width: 280, height: 18 },
 
     // sixth platform
 
