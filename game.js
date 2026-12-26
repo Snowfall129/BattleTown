@@ -55,6 +55,15 @@ const platforms = [
 
 ];
 
+// level exit portal
+
+const portal = {
+    x: 460,
+    y: 35,
+    width: 80,
+    height: 50
+};
+
 // gravity and vertical movement
 
 let playerVelocityY = 0;
@@ -195,6 +204,11 @@ function gameLoop()  {
     for (const platform of platforms) {
         ctx.fillRect( platform.x, platform.y, platform.width, platform.height );
     }
+
+    // draw portal
+
+    ctx.fillStyle = "White";
+    ctx.fillRect(portal.x, portal.y, portal.width, portal.height);
 
     // continue game loop on next frame
 
