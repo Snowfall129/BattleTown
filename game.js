@@ -310,10 +310,34 @@ function gameLoop()  {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    // shoot every 3 sec
+
+    if (currentLevel === 2 && Date.now() - lastShotTime >= 3000) {
+        shootPellet();
+        lastShotTime = Date.now();
+    }
+
+    // move pellets
+
+    for (const pellet of pellets) {
+        pellet.x += pellet.speedX;
+        pellet.y += pellet.speedY;
+    }
+
     // draw player
 
     ctx.fillStyle = "white";
     ctx.fillRect(playerX, playerY, playerSize, playerSize);
+
+    // draw pellets
+
+    ctx.fillStyle = "white";
+
+    for (const pellet of pellets) {
+        ctx.beginPath();
+        ctx.arc(pellet.x, pellet.y, pellet.radius, 0, Math.PI * 2);
+        ctx.fill();
+    }
 
     // draw platform
 
@@ -331,6 +355,36 @@ function gameLoop()  {
         ctx.strokeStyle = "white";
         ctx.lineWidth = 1;
         ctx.strokeRect(turret.x, turret.y, turret.width, turret.height);
+    }
+
+    // turret pellet
+
+    let pellets = [];
+    let lastShotTime = Date.now();
+
+    // shoot pellet to player
+
+    function shootPellet() {
+
+        // find direction 
+
+        const dx = playerX + playerSize / 2 - (turret.x + turret.width / 2);
+        const dy = playerY + playerSize / 2 - (turret.x + turret.height / 2);
+
+        // calc distance
+
+        const distance = Math.sqrt(dx * dx + dy *dy);
+
+        // create pellet
+
+        pellets.push({
+            x: turret.x + turret.width / 2,
+            y: turret.y + turret.height / 2,
+            radius: 4,
+            speedX: (dx / distance) * 4,
+            speedY: (dy / distance) *  4
+        });
+
     }
 
     // draw portal
