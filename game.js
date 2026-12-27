@@ -14,7 +14,6 @@ let playerY = 620;
 const playerSize = 30;
 const playerImage = new Image(); 
 playerImage.src = "./New Piskel-1.png.png"; 
-playerImage.onload = () => console.log("sprite loaded");
 const playerSpeed = 7;
 
 // hearts n health
@@ -405,7 +404,7 @@ function gameLoop()  {
 
     // draw player
     if (playerImage.complete && playerImage.naturalWidth > 0){
-            ctx.drawImage(playerImage, playerX, playerY, playerSize, playerSize)
+            ctx.drawImage(playerImage, playerX - 10, playerY - 10, 50, 50)
     }
 
     // draw pellets
