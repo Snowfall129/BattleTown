@@ -12,6 +12,8 @@ let currentLevel = 1;
 let playerX = 100;
 let playerY = 620;
 const playerSize = 30;
+const playerImage = new Image(); 
+playerImage.src = "character.png"; 
 const playerSpeed = 7;
 
 // hearts n health
@@ -402,8 +404,7 @@ function gameLoop()  {
 
     // draw player
 
-    ctx.fillStyle = "white";
-    ctx.fillRect(playerX, playerY, playerSize, playerSize);
+    ctx.drawImage(playerImage, playerX, playerY, playerSize, playerSize)
 
     // draw pellets
 
