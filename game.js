@@ -486,7 +486,7 @@ document.addEventListener("keydown", function(event) {
 
     if (gameOver && event.code === "KeyR") {
         currentLevel = 1;
-        activePLatforms = platforms;
+        activePlatforms = platforms;
 
         playerX = 100;
         playerY = 620;
