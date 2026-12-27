@@ -13,7 +13,7 @@ let playerX = 100;
 let playerY = 620;
 const playerSize = 30;
 const playerImage = new Image(); 
-playerImage.src = "character.png"; 
+playerImage.src = "./character.png"; 
 const playerSpeed = 7;
 
 // hearts n health
@@ -403,8 +403,9 @@ function gameLoop()  {
     }
 
     // draw player
-
-    ctx.drawImage(playerImage, playerX, playerY, playerSize, playerSize)
+    if (playerImage.complete && playerImage.naturalWidth > 0){
+            ctx.drawImage(playerImage, playerX, playerY, playerSize, playerSize)
+    }
 
     // draw pellets
 
