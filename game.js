@@ -13,7 +13,7 @@ let playerX = 100;
 let playerY = 620;
 const playerSize = 30;
 const playerImage = new Image(); 
-playerImage.src = "./character.png"; 
+playerImage.src = "./New Piskel-1.png.png"; 
 playerImage.onload = () => console.log("sprite loaded");
 const playerSpeed = 7;
 
