@@ -14,6 +14,7 @@ let playerY = 620;
 const playerSize = 30;
 const playerImage = new Image(); 
 playerImage.src = "./character.png"; 
+playerImage.onload = () => console.log("sprite loaded");
 const playerSpeed = 7;
 
 // hearts n health
