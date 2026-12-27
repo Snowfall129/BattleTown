@@ -405,7 +405,7 @@ function gameLoop()  {
 
     // draw player
     if (playerImage.complete && playerImage.naturalWidth > 0){
-            ctx.drawImage(playerImage, playerX - 10, playerY - 30, 50, 50)
+            ctx.drawImage(playerImage, playerX - 10, playerY - 24, 50, 50)
     }
 
     // draw pellets
