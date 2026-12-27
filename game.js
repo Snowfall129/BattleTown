@@ -21,6 +21,7 @@ const maxHealth = 3
 
 // game aint over, boss
 
+let gameWon = false;
 let gameOver = false;
 
 // keeb pressing stats
@@ -289,6 +290,12 @@ function gameLoop()  {
             activePlatforms = level3Platforms;
         }
 
+        // to win
+
+        else if (currentLevel === 3) {
+            gameWon = true;
+        }
+
         // clear pellets when level change
 
         pellets = [];
@@ -326,6 +333,18 @@ function gameLoop()  {
     // clear previous frame
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // game win screen
+
+    if (gameWon) {
+        ctx.fillStyle = "White";
+        ctx.font = "48px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("YOU WIN", canvas.width / 2, canvas.height / 2);
+
+        requestAnimationFrame(gameLoop);
+        return;
+    }
 
     // game over screen
 
