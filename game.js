@@ -12,6 +12,7 @@ let currentLevel = 1;
 let playerX = 100;
 let playerY = 620;
 const playerSize = 30;
+const hitboxHeight = 40
 const playerImage = new Image(); 
 playerImage.src = "./New Piskel-1.png.png"; 
 const playerSpeed = 7;
@@ -404,7 +405,7 @@ function gameLoop()  {
 
     // draw player
     if (playerImage.complete && playerImage.naturalWidth > 0){
-            ctx.drawImage(playerImage, playerX - 10, playerY - 20, 50, 50)
+            ctx.drawImage(playerImage, playerX - 10, playerY - 30, 50, 50)
     }
 
     // draw pellets
