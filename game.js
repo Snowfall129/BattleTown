@@ -484,6 +484,21 @@ function moveRight() {
 
 document.addEventListener("keydown", function(event) {
 
+    if (gameOver && event.code === "KeyR") {
+        currentLevel = 1;
+        activePLatforms = platforms;
+
+        playerX = 100;
+        playerY = 620;
+        playerVelocityY = 0;
+
+        playerHealth = maxHealth;
+        pellets = [];
+        lastShotTime = Date.now();
+
+        gameOver = false;
+    }
+
     // jump  keys
 
     if (event.code === "Space" || event.code === "KeyW" || event.code === "ArrowUp") {
