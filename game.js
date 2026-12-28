@@ -319,25 +319,25 @@ function gameLoop()  {
 
     // keep player inside top & bottom of canvas
 
-    if (playerY < 0) {
-        playerY = 0;
-        playerVelocityY = 0
+    if (playerY + hitboxOffsetY < 0) {
+        playerY = -hitboxOffsetY;
+        playerVelocityY = 0;
     }
 
-    if (playerY + playerSize >= canvas.height) {
-        playerY = canvas.height - playerSize;
+    if (playerY + hitboxOffsetY + hitboxHeight >= canvas.height) {
+        playerY = canvas.height - hitboxHeight - hitboxOffsetY;
         playerVelocityY = 0;
         isGrounded = true;
     }
 
     // keep player inside left & right of canvas
 
-    if (playerX < 0) {
-        playerX = 0;
+    if (playerX + hitboxOffsetX < 0) {
+        playerX = -hitboxOffsetX;
     }
 
-    if (playerX + playerSize > canvas.width) {
-        playerX = canvas.width - playerSize;
+    if (playerX + hitboxOffsetX + hitboxWidth > canvas.width) {
+        playerX = canvas.width - hitboxWidth - hitboxOffsetX;
     }
 
     // clear previous frame
