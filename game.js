@@ -412,7 +412,7 @@ function gameLoop()  {
 
     // draw player
 
-    ctx.drawImage(playerImage, playerX - 10, playerY - 18, 70, 70);
+    ctx.drawImage(playerImage, playerX - 10, playerY - 18, 100, 100);
 
 
     // draw pellets
