@@ -14,10 +14,10 @@ let playerY = 620;
 
 // size and hitbox
 const playerSize = 30;
-const hitboxWidth = 34;
-const hitboxHeight = 38;
-const hitboxOffsetX = -2;
-const hitboxOffsetY = -6;
+const hitboxWidth = 50;
+const hitboxHeight = 30;
+const hitboxOffsetX = -10;
+const hitboxOffsetY = -8;
 
 // player stats and settings
 
@@ -411,9 +411,16 @@ function gameLoop()  {
     }
 
     // draw player
-    if (playerImage.complete && playerImage.naturalWidth > 0){
-            ctx.drawImage(playerImage, playerX - 10, playerY - 18, 50, 50)
-    }
+
+    ctx.save();
+     
+    ctx.translate(playerX + 15, playerY + 7);
+    ctx.rotate(-Math.PI / 2);
+
+    ctx.drawImage(playerImage, -25, -25, 50, 50);
+
+    ctx.restore();
+
 
     // draw pellets
 
