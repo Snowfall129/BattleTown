@@ -417,7 +417,7 @@ function gameLoop()  {
     ctx.translate(playerX + 15, playerY + 7);
     ctx.rotate(-Math.PI / 2);
 
-    ctx.drawImage(playerImage, -25, -25, 50, 50);
+    ctx.drawImage(playerImage, 10, 1, 9, 29, -7.25, -25, 15.5, 50);
 
     ctx.restore();
 
