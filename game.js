@@ -247,7 +247,7 @@ function gameLoop()  {
             overlapsX &&
             playerVelocityY < 0 &&
             previousPlayerY + hitboxOffsetY >= platform.y + platform.height &&
-            hitboxY <= platform.y + platform.height
+            playerY + hitboxOffsetY <= platform.y + platform.height
         ) {
             playerY = platform.y + platform.height - hitboxOffsetY;
             playerVelocityY = 0;
