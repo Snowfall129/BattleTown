@@ -15,9 +15,9 @@ let playerY = 620;
 // size and hitbox
 const playerSize = 30;
 const hitboxWidth = 34;
-const hitboxHeight = 50;
+const hitboxHeight = 38;
 const hitboxOffsetX = -2;
-const hitboxOffsetY = -18;
+const hitboxOffsetY = -6;
 
 // player stats and settings
 
