@@ -11,9 +11,16 @@ let currentLevel = 1;
 
 let playerX = 100;
 let playerY = 620;
+
+// size and hitbox
 const playerSize = 30;
-const hitboxWidth = 50;
+const hitboxWidth = 34;
 const hitboxHeight = 50;
+const hitboxOffsetX = -2;
+const hitboxOffsetY = -18;
+
+// player stats and settings
+
 const playerImage = new Image(); 
 playerImage.src = "./New Piskel-1.png.png"; 
 const playerSpeed = 7;
@@ -210,63 +217,62 @@ function gameLoop()  {
 
     for (const platform of activePlatforms) {
 
-        // check for horizontal overlap
-        
-        const overlapsX =
-            playerX + playerSize > platform.x &&
-            playerX < platform.x + platform.width;
+        const hitboxX = playerX + hitboxOffsetX;
+        const hitboxY = playerY + hitboxOffsetY;
 
-        // check for vertical overlap
+        const overlapsX = 
+        hitboxX + hitboxWidth > platform.x &&
+        hitboxX < platform.x + platform.width;
 
-        const overlapsY =
-            playerY - 24 + hitboxHeight > platform.y &&
-            playerY - 24 < platform.y + platform.height;
+        const overlapsY=
+        hitboxY + hitboxHeight > platform.y &&
+        hitboxY < platform.y + platform.height;
 
-        // landing on top of the platform
+        // hitting top
 
-        if ( 
-            overlapsX && 
+        if (
+            overlapsX &&
             playerVelocityY >= 0 &&
-            previousPlayerY + hitboxHeight - 24 <= platform.y &&
-            playerY + hitboxHeight  - 24 >= platform.y
+            previousPlayerY + hitboxOffsetY + hitboxHeight <= platform.y &&
+            hitboxY + hitboxHeight >= platform.y
         ) {
-            playerY = platform.y - hitboxHeight + 24;
+            playerY = platform.y - hitboxOffsetY - hitboxHeight;
             playerVelocityY = 0;
             isGrounded = true;
         }
 
-        // hitting  bottom of platform
+        // hitting bottom
 
         else if (
             overlapsX &&
             playerVelocityY < 0 &&
-            previousPlayerY >= platform.y + platform.height &&
-            playerY <= platform.y + platform.height
+            previousPlayerY + hitboxOffsetY >= platform.y + platform.height &&
+            hitboxY <= platform.y + platform.height
         ) {
-            playerY = platform.y + platform.height;
+            playerY = platform.y + platform.height - hitboxOffsetY;
             playerVelocityY = 0;
         }
 
-        // hitting left of platform
+        // hitting left side
 
         else if (
             overlapsY &&
             movingRight &&
-            previousPlayerX + playerSize <= platform.x &&
-            playerX + playerSize >= platform.x
+            previousPlayerX + hitboxOffsetX + hitboxWidth <= platform.x &&
+            hitboxX + hitboxWidth >= platform.x
         ) {
-            playerX = platform.x - playerSize;
+            playerX = platform.x - hitboxOffsetX - hitboxWidth;
         }
 
-        // hitting right of platform
+        // hitting right side
 
         else if (
             overlapsY &&
-            movingLeft  &&
-            previousPlayerX >= platform.x + platform.width &&
-            playerX <= platform.x + platform.width
+            movingLeft &&
+            previousPlayerX + hitboxOffsetX >= platform.x + platform.width &&
+            hitboxX <= platform.x + platform.width 
         ) {
-            playerX = platform.x + platform.width;
+            playerX = platform.x + platform.width - hitboxOffsetX;
         }
     }
 
