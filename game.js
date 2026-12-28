@@ -219,18 +219,18 @@ function gameLoop()  {
         // check for vertical overlap
 
         const overlapsY =
-            playerY + playerSize > platform.y &&
-            playerY < platform.y + platform.height;
+            playerY - 24 + hitboxHeight > platform.y &&
+            playerY - 24 < platform.y + platform.height;
 
         // landing on top of the platform
 
         if ( 
             overlapsX && 
             playerVelocityY >= 0 &&
-            previousPlayerY + playerSize <= platform.y &&
-            playerY + playerSize >= platform.y
+            previousPlayerY + hitboxHeight - 24 <= platform.y &&
+            playerY + hitboxHeight  - 24 >= platform.y
         ) {
-            playerY = platform.y - playerSize;
+            playerY = platform.y - hitboxHeight + 24;
             playerVelocityY = 0;
             isGrounded = true;
         }
