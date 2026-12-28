@@ -344,6 +344,8 @@ function gameLoop()  {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    ctx.imageSmoothingEnabled = false
+
     // game win screen
 
     if (gameWon) {
@@ -412,7 +414,7 @@ function gameLoop()  {
 
     // draw player
 
-    ctx.drawImage(playerImage, playerX - 10, playerY - 18, 100, 100);
+    ctx.drawImage(playerImage, playerX - 10, playerY - 18, 120, 120);
 
 
     // draw pellets
