@@ -244,12 +244,13 @@ function gameLoop()  {
         // hitting bottom
 
         else if (
-            overlapsX &&
+            playerX + 30 > platform.x &&
+            playerX < platform.x + platform.width &&
             playerVelocityY < 0 &&
-            previousPlayerY + hitboxOffsetY >= platform.y + platform.height &&
-            playerY + hitboxOffsetY <= platform.y + platform.height
+            previousPlayerY - 10 >= platform.y + platform.height &&
+            playerY - 10 <= platform.y+ platform.height
         ) {
-            playerY = platform.y + platform.height - hitboxOffsetY;
+            playerY = platform.y + platform.height + 10;
             playerVelocityY = 0;
         }
 
