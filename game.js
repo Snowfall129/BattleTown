@@ -22,7 +22,7 @@ const hitboxOffsetY = -1;
 // player stats and settings
 
 const playerImage = new Image(); 
-playerImage.src = "./New Piskel-1.png.png"; 
+playerImage.src = "./New Piskel-1.png (1).png"; 
 const playerSpeed = 7;
 
 // hearts n health
@@ -412,14 +412,7 @@ function gameLoop()  {
 
     // draw player
 
-    ctx.save();
-     
-    ctx.translate(playerX + 15, playerY + 7);
-    ctx.rotate(-Math.PI / 2);
-
-    ctx.drawImage(playerImage, 10, 1, 9, 29, -7.25, -25, 15.5, 50);
-
-    ctx.restore();
+    ctx.drawImage(playerImage, playerX - 10, playerY - 18, 50, 50);
 
 
     // draw pellets
