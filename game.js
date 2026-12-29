@@ -200,7 +200,7 @@ const gravity = 0.6;
 if (isJumping) {
     jumpFrameTimer++;
 
-    if (jumpFrameTimer >= 5) {
+    if (jumpFrameTimer >= 12) {
         jumpFrameTimer = 0;
 
         if (jumpFrameIndex < jumpFrames.length - 1) {
