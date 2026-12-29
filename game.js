@@ -393,7 +393,7 @@ function gameLoop()  {
         );
 
         const respawnWidth = respawnImage.naturalWidth * respawnScale; 
-        const repspawnHeight = respawnImage.naturalHeight * respawnScale;
+        const respawnHeight = respawnImage.naturalHeight * respawnScale;
 
         const gap = 15;
         const totalHeight = mainHeight + gap + repspawnHeight;
