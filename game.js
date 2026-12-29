@@ -249,9 +249,9 @@ function gameLoop()  {
         hitboxX + hitboxWidth > platform.x &&
         hitboxX < platform.x + platform.width;
 
-        const overlapsY=
-        hitboxY + hitboxHeight > platform.y &&
-        hitboxY < platform.y + platform.height;
+        const overlapsY =
+        playerY + 25 > platform.y &&
+        playerY - 36 < platform.y + platform.height;
 
         // hitting top
 
@@ -270,13 +270,13 @@ function gameLoop()  {
         // hitting bottom
 
         else if (
-            playerX + 30 > platform.x &&
+            playerX + 26 > platform.x &&
             playerX < platform.x + platform.width &&
             playerVelocityY < 0 &&
-            previousPlayerY - 10 >= platform.y + platform.height &&
-            playerY - 10 <= platform.y+ platform.height
+            previousPlayerY - 36 >= platform.y + platform.height &&
+            playerY - 36 <= platform.y + platform.height
         ) {
-            playerY = platform.y + platform.height + 10;
+            playerY = platform.y + platform.height + 36;
             playerVelocityY = 0;
         }
 
@@ -285,10 +285,10 @@ function gameLoop()  {
         else if (
             overlapsY &&
             movingRight &&
-            previousPlayerX + hitboxOffsetX + hitboxWidth <= platform.x &&
-            hitboxX + hitboxWidth >= platform.x
+            previousPlayerX + 26 <= platform.x &&
+            playerX + 26 >= platform.x
         ) {
-            playerX = platform.x - hitboxOffsetX - hitboxWidth;
+            playerX = platform.x - 26;
         }
 
         // hitting right side
@@ -296,10 +296,10 @@ function gameLoop()  {
         else if (
             overlapsY &&
             movingLeft &&
-            previousPlayerX + hitboxOffsetX >= platform.x + platform.width &&
-            hitboxX <= platform.x + platform.width 
+            previousPlayerX >= platform.x + platform.width &&
+            playerX <= platform.x + platform.width 
         ) {
-            playerX = platform.x + platform.width - hitboxOffsetX;
+            playerX = platform.x + platform.width;
         }
     }
 
