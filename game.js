@@ -379,11 +379,11 @@ function gameLoop()  {
         ctx.fillStyle = "#6a77ac";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.drawImage(winImage, canvas.width / 2 - 180, canvas.height / 2 - 180, 360, 360);
+        ctx.drawImage(winImage, canvas.width / 2 - 300, canvas.height / 2 - 300, 600, 600);
 
         const respawnWidth = 260;
         const respawnHeight = respawnImage.naturalHeight / respawnImage.naturalWidth * respawnWidth;
-        ctx.drawImage(respawnImage, canvas.width / 2 - respawnWidth / 2, canvas.height / 2 + 140, respawnWidth, respawnHeight);
+        ctx.drawImage(respawnImage, canvas.width / 2 - respawnWidth / 2, canvas.height / 2 + 300, respawnWidth, respawnHeight);
 
         requestAnimationFrame(gameLoop);
         return;
@@ -395,11 +395,11 @@ function gameLoop()  {
         ctx.fillStyle = "#6a77ac";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.drawImage(gameOverImage, canvas.width / 2 - 180, canvas.height / 2 - 180, 360, 360);
+        ctx.drawImage(gameOverImage, canvas.width / 2 - 300, canvas.height / 2 - 300, 600, 600);
 
         const respawnWidth = 260;
         const respawnHeight = respawnImage.naturalHeight / respawnImage.naturalWidth * respawnWidth;
-        ctx.drawImage(respawnImage, canvas.width / 2 - respawnWidth / 2, canvas.height / 2 + 140, respawnWidth, respawnHeight);
+        ctx.drawImage(respawnImage, canvas.width / 2 - respawnWidth / 2, canvas.height / 2 + 300, respawnWidth, respawnHeight);
 
         requestAnimationFrame(gameLoop);
         return;
