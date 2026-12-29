@@ -66,7 +66,7 @@ healthDisplay.style.gap = "3px";
 healthDisplay.style.width = `${canvas.getBoundingClientRect().width}px`;
 canvas.style.display = "block";
 canvas.style.marginBottom = "0";
-healthDisplay.style.margin = "-4px auto 0";
+healthDisplay.style.margin = "0 auto";
 
 for (let i = 0; i < maxHealth; i++) {
     const square = document.createElement("div");
