@@ -397,10 +397,10 @@ function gameLoop()  {
 
         const gap = 15;
         const totalHeight = mainHeight + gap + respawnHeight;
-        const startY = (canvas.height - totalHeight) / 2 + 90;
+        const startY = (canvas.height - totalHeight) / 2 + 110;
 
         if (winImage.complete && winImage.naturalWidth > 0) {
-            ctx.drawImage(winImage, (canvas.width - mainWidth) / 2 + 90, startY, mainWidth, mainHeight);
+            ctx.drawImage(winImage, (canvas.width - mainWidth) / 2 + 105, startY, mainWidth, mainHeight);
         }
 
         if (respawnImage.complete && respawnImage.naturalWidth > 0) {
@@ -435,10 +435,10 @@ function gameLoop()  {
 
         const gap = 15;
         const totalHeight = mainHeight + gap + respawnHeight;
-        const startY = (canvas.height - totalHeight) / 2 + 90;
+        const startY = (canvas.height - totalHeight) / 2 + 110;
 
         if (gameOverImage.complete && gameOverImage.naturalWidth > 0) {
-            ctx.drawImage(gameOverImage, (canvas.width - mainWidth) / 2 + 90, startY, mainWidth, mainHeight);
+            ctx.drawImage(gameOverImage, (canvas.width - mainWidth) / 2 + 105, startY, mainWidth, mainHeight);
         }
 
         if (respawnImage.complete && respawnImage.naturalWidth > 0) {
