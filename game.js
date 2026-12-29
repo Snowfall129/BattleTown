@@ -376,10 +376,10 @@ function gameLoop()  {
     // game win screen
 
     if (gameWon) {
-        ctx.fillstyle = "#6a77ac";
+        ctx.fillStyle = "#6a77ac";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.drawImage(winImage, canvas.width / 2 - 140, canvas.height / 2 - 150, 280, 280);
+        ctx.drawImage(winImage, canvas.width / 2 - 180, canvas.height / 2 - 180, 360, 360);
 
         const respawnWidth = 260;
         const respawnHeight = respawnImage.naturalHeight / respawnImage.naturalWidth * respawnWidth;
@@ -395,7 +395,7 @@ function gameLoop()  {
         ctx.fillStyle = "#6a77ac";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.drawImage(gameOverImage, canvas.width / 2 - 140, canvas.height / 2 - 150, 280, 280);
+        ctx.drawImage(gameOverImage, canvas.width / 2 - 180, canvas.height / 2 - 180, 360, 360);
 
         const respawnWidth = 260;
         const respawnHeight = respawnImage.naturalHeight / respawnImage.naturalWidth * respawnWidth;
