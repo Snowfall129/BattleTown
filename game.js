@@ -278,6 +278,7 @@ function gameLoop()  {
         ) {
             playerY = platform.y + platform.height + 36;
             playerVelocityY = 0;
+            break;
         }
 
         // hitting left side
@@ -669,4 +670,3 @@ document.addEventListener("keyup", function(event) {
 // start game :)
 
 gameLoop(); 
-
