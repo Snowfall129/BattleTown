@@ -613,7 +613,7 @@ function moveRight() {
 
 document.addEventListener("keydown", function(event) {
 
-    if (gameOver || gameWon && event.code === "KeyR") {
+    if ((gameOver || gameWon) && event.code === "KeyR") {
         currentLevel = 1;
         activePlatforms = platforms;
 
@@ -626,6 +626,7 @@ document.addEventListener("keydown", function(event) {
         lastShotTime = Date.now();
 
         gameOver = false;
+        gameWon = false; 
     }
 
     // jump  keys
