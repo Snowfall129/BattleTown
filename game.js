@@ -27,7 +27,7 @@ const playerSpeed = 7;
 
 const jumpFrames = [];
 
-for (let i = 2; i <= 12; i++) {
+for (let i = 2; i <= 11; i++) {
     const frame = new Image();
     frame.src = `./New Piskel-${i}.png.png`;
     jumpFrames.push(frame);
