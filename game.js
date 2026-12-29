@@ -33,6 +33,17 @@ for (let i = 2; i <= 11; i++) {
     jumpFrames.push(frame);
 }
 
+// screens n stuff
+
+const winImage = new Image();
+winImage.src = "./you win.png";
+
+const gameOverImage = new Image();
+gameOverImage.src = "./game over.png";
+
+const respawnImage = new Image();
+respawnImage.src = "./press r to respawn.png";
+
 // jump 
 
 let isJumping = false;
@@ -365,22 +376,15 @@ function gameLoop()  {
     // game win screen
 
     if (gameWon) {
-        ctx.fillStyle = "White";
-        ctx.font = "48px Arial";
-        ctx.textAlign = "center";
-        ctx.fillText("YOU WIN", canvas.width / 2, canvas.height / 2);
-
-        requestAnimationFrame(gameLoop);
-        return;
+        ctx.drawImage(winImage, canvas.width / 2 - 70, canvas.height / 2 - 70, 140, 140);
+        ctx.drawImage(respawnImage, canvas.width / 2 - 70, canvas.height / 2 + 75,140, 50);
     }
 
     // game over screen
 
     if (gameOver) {
-        ctx.fillStyle = "white";
-        ctx.font = "48px Arial";
-        ctx.textAlign = "center";
-        ctx. fillText("GAME OVER", canvas.width / 2, canvas.height / 2);
+        ctx.drawImage(gameOverImage, canvas.width / 2 - 70, canvas.height / 2 - 70, 140, 140);
+        ctx.drawImage(respawnImage, canvas.width / 2 - 70, canvas.height / 2 + 75, 140, 50);
 
         requestAnimationFrame(gameLoop);
         return;
