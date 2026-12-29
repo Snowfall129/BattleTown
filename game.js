@@ -55,6 +55,41 @@ let jumpFrameTimer = 0;
 let playerHealth = 3;
 const maxHealth = 3
 
+// health square under canvas
+
+const healthDisplay = document.createElement("div");
+
+healthDisplay.style.display = "flex"
+healthDisplay.style.justifyContent = "center";
+healthDisplay.style.alignItems = "center";
+healthDisplay.style.gap = "8px";
+healthDisplay.style.width = `${canvas.getBoundingClientRect().width}px`;
+healthDisplay.style.margin = "10px auto 0";
+
+for (let i = 0; i < maxHealth; i++) {
+    const square = document.createElement("div");
+
+    square.style.width = "16px";
+    square.style.height = "16px";
+    square.style.border = "2px solid white";
+    square.style.boxSizing = "border-box";
+
+    healthDisplay.appendChild(square);
+}
+
+canvas.insertAdjacentElement("afterend", healthDisplay);
+
+// update health
+
+function updateHealthDisplay () {
+    for (let i = 0; i < maxHealth; i ++) {
+        healthDisplay.children[i].style.backgroundColor = 
+        i < playerHealth ? "white"  : "transparent";
+    }
+}
+
+updateHealthDisplay();
+
 // game aint over, boss
 
 let gameWon = false;
@@ -444,6 +479,7 @@ function gameLoop()  {
 
         if (respawnImage.complete && respawnImage.naturalWidth > 0) {
             ctx.drawImage(respawnImage, (canvas.width - respawnWidth) / 2, canvas.height - respawnHeight - 35, respawnWidth, respawnHeight);
+            updateHealthDisplay();
         }
 
         requestAnimationFrame(gameLoop);
@@ -569,16 +605,6 @@ function gameLoop()  {
 
     ctx.fillStyle = "White";
     ctx.fillRect(portal.x, portal.y, portal.width, portal.height);
-
-    // draw health hearts
-
-    ctx.fillStyle =  "White";
-
-    for (let i = 0; i < playerHealth; i++) {
-        ctx.beginPath();
-        ctx.arc(15 + i * 20, canvas.height - 10, 5, 0, Math.PI * 2);
-        ctx.fill(); 
-    }
 
     // continue game loop on next frame
 
