@@ -29,7 +29,7 @@ const jumpFrames = [];
 
 for (let i = 2; i <= 12; i++) {
     const frame = new Image();
-    frame.src = './New Piskel-${i}.png.png';
+    frame.src = `./New Piskel-${i}.png.png`;
     jumpFrames.push(frame);
 }
 
