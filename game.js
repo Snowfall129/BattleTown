@@ -64,7 +64,9 @@ healthDisplay.style.justifyContent = "center";
 healthDisplay.style.alignItems = "center";
 healthDisplay.style.gap = "3px";
 healthDisplay.style.width = `${canvas.getBoundingClientRect().width}px`;
-healthDisplay.style.margin = "2px auto 0";
+canvas.style.display = "block";
+canvas.style.marginBottom = "0";
+healthDisplay.style.margin = "-4px auto 0";
 
 for (let i = 0; i < maxHealth; i++) {
     const square = document.createElement("div");
@@ -515,6 +517,7 @@ function gameLoop()  {
 
         if (dx * dx + dy * dy < pellet.radius * pellet.radius) {
             playerHealth = Math.max(0, playerHealth - 1);
+            updateHealthDisplay();
 
             // gameover condition
 
@@ -649,6 +652,7 @@ document.addEventListener("keydown", function(event) {
         playerVelocityY = 0;
 
         playerHealth = maxHealth;
+        updateHealthDisplay();
         pellets = [];
         lastShotTime = Date.now();
 
