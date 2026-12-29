@@ -379,15 +379,29 @@ function gameLoop()  {
         ctx.fillStyle = "#6a77ac"
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        const mainWidth = 400;
-        const mainHeight = 250;
+        if (winImage.complete && winImage.naturalWidth > 0) {
+            const scale = Math.min(
+                canvas.width * 0.9 / winImage.naturalWidth,
+                canvas.height * 0.65 / winImage.naturalHeight
+            );;
 
-        ctx.drawImage(winImage, (canvas.width - mainWidth) / 2, 100, mainWidth, mainHeight);
+            const width = winImage.naturalWidth * scale;
+            const height = winImage.naturalHeight * scale;
 
-        const respawnWidth = 260;
-        const respawnHeight = respawnImage.naturalHeight / respawnImage.naturalWidth * respawnWidth;
+            ctx.drawImage(winImage, (canvas.width) / 2, 30, width, height);
+        }
 
-        ctx. drawImage(respawnImage, (canvas.width - respawnWidth) / 2, 390, respawnWidth, respawnHeight);
+        if (respawnImage.complete && respawnImage.naturalWidth > 0) {
+            const scale = Math.min(
+                canvas.width * 0.65 / respawnImage.naturalWidth,
+                canvas.height * 0.18 / respawnImage.naturalHeight
+            );
+
+            const width = respawnImage.naturalWidth * scale;
+            const height = respawnImage.naturalHeight * scale;
+
+            ctx.drawImage(respawnImage, (canvas.width - width) / 2, canvas.height - height - 20, width, height);
+        }
 
         requestAnimationFrame(gameLoop);
         return;
@@ -399,15 +413,29 @@ function gameLoop()  {
         ctx.fillStyle = "#6a77ac"
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        const mainWidth = 400;
-        const mainHeight = 250;
+        if (gameOverImage.complete && gameOverImage.naturalWidth > 0) {
+            const scale = Math.min(
+                canvas.width * 0.9 / gameOverImage.naturalWidth,
+                canvas.height * 0.65 / gameOverImage.naturalHeight
+            );;
 
-        ctx.drawImage(gameOverImage, (canvas.width - mainWidth) / 2, 100, mainWidth, mainHeight);
+            const width = gameOverImage.naturalWidth * scale;
+            const height = gameOverImage.naturalHeight * scale;
 
-        const respawnWidth = 260;
-        const respawnHeight = respawnImage.naturalHeight / respawnImage.naturalWidth * respawnWidth;
+            ctx.drawImage(gameOverImage, (canvas.width) / 2, 30, width, height);
+        }
 
-        ctx. drawImage(respawnImage, (canvas.width - respawnWidth) / 2, 390, respawnWidth, respawnHeight);
+        if (respawnImage.complete && respawnImage.naturalWidth > 0) {
+            const scale = Math.min(
+                canvas.width * 0.65 / respawnImage.naturalWidth,
+                canvas.height * 0.18 / respawnImage.naturalHeight
+            );
+
+            const width = respawnImage.naturalWidth * scale;
+            const height = respawnImage.naturalHeight * scale;
+
+            ctx.drawImage(respawnImage, (canvas.width - width) / 2, canvas.height - height - 20, width, height);
+        }
 
         requestAnimationFrame(gameLoop);
         return;
