@@ -285,7 +285,7 @@ function gameLoop()  {
         else if (
             overlapsY &&
             movingRight &&
-            previousPlayerX + hitboxOffsetX + hitboxWidth >= platform.x &&
+            previousPlayerX + hitboxOffsetX + hitboxWidth <= platform.x &&
             hitboxX + hitboxWidth >= platform.x
         ) {
             playerX = platform.x - hitboxOffsetX - hitboxWidth;
