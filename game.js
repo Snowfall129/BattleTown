@@ -380,8 +380,8 @@ function gameLoop()  {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         const mainScale = Math.min(
-            canvas.width * 0.95 / winImage.naturalWidth,
-            canvas.height * 0.65 / winImage.naturalHeight
+            canvas.width * 1.15 / winImage.naturalWidth,
+            canvas.height * 0.85 / winImage.naturalHeight
         );
     
         const mainWidth = winImage.naturalWidth * mainScale;
@@ -389,7 +389,7 @@ function gameLoop()  {
 
         const respawnScale = Math.min(
             canvas.width * 0.9 / respawnImage.naturalWidth,
-            canvas.height * 0.25 / respawnImage.naturalHeight
+            canvas.height * 0.4 / respawnImage.naturalHeight
         );
 
         const respawnWidth = respawnImage.naturalWidth * respawnScale; 
@@ -400,7 +400,7 @@ function gameLoop()  {
         const startY = (canvas.height - totalHeight) / 2;
 
         if (winImage.complete && winImage.naturalWidth > 0) {
-            ctx.drawImage(winImage, (canvas.width - mainWidth) / 2, startY, mainWidth, mainHeight);
+            ctx.drawImage(winImage, (canvas.width - mainWidth) / 2 + 75, startY, mainWidth, mainHeight);
         }
 
         if (respawnImage.complete && respawnImage.naturalWidth > 0) {
@@ -418,8 +418,8 @@ function gameLoop()  {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         const mainScale = Math.min(
-            canvas.width * 0.95 / gameOverImage.naturalWidth,
-            canvas.height * 0.65 / gameOverImage.naturalHeight
+            canvas.width * 1.15 / gameOverImage.naturalWidth,
+            canvas.height * 0.85 / gameOverImage.naturalHeight
         );
     
         const mainWidth = gameOverImage.naturalWidth * mainScale;
@@ -427,7 +427,7 @@ function gameLoop()  {
 
         const respawnScale = Math.min(
             canvas.width * 0.9 / respawnImage.naturalWidth,
-            canvas.height * 0.25 / respawnImage.naturalHeight
+            canvas.height * 0.4 / respawnImage.naturalHeight
         );
 
         const respawnWidth = respawnImage.naturalWidth * respawnScale; 
@@ -438,7 +438,7 @@ function gameLoop()  {
         const startY = (canvas.height - totalHeight) / 2;
 
         if (gameOverImage.complete && gameOverImage.naturalWidth > 0) {
-            ctx.drawImage(gameOverImage, (canvas.width - mainWidth) / 2, startY, mainWidth, mainHeight);
+            ctx.drawImage(gameOverImage, (canvas.width - mainWidth) / 2 + 75, startY, mainWidth, mainHeight);
         }
 
         if (respawnImage.complete && respawnImage.naturalWidth > 0) {
