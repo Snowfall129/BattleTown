@@ -62,16 +62,16 @@ const healthDisplay = document.createElement("div");
 healthDisplay.style.display = "flex"
 healthDisplay.style.justifyContent = "center";
 healthDisplay.style.alignItems = "center";
-healthDisplay.style.gap = "8px";
+healthDisplay.style.gap = "3px";
 healthDisplay.style.width = `${canvas.getBoundingClientRect().width}px`;
-healthDisplay.style.margin = "10px auto 0";
+healthDisplay.style.margin = "2px auto 0";
 
 for (let i = 0; i < maxHealth; i++) {
     const square = document.createElement("div");
 
-    square.style.width = "16px";
-    square.style.height = "16px";
-    square.style.border = "2px solid white";
+    square.style.width = "8px";
+    square.style.height = "8px";
+    square.style.border = "1px solid white";
     square.style.boxSizing = "border-box";
 
     healthDisplay.appendChild(square);
