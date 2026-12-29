@@ -400,7 +400,7 @@ function gameLoop()  {
         const startY = (canvas.height - totalHeight) / 2 + 90;
 
         if (winImage.complete && winImage.naturalWidth > 0) {
-            ctx.drawImage(winImage, (canvas.width - mainWidth) / 2 + 75, startY, mainWidth, mainHeight);
+            ctx.drawImage(winImage, (canvas.width - mainWidth) / 2 + 90, startY, mainWidth, mainHeight);
         }
 
         if (respawnImage.complete && respawnImage.naturalWidth > 0) {
@@ -438,7 +438,7 @@ function gameLoop()  {
         const startY = (canvas.height - totalHeight) / 2 + 90;
 
         if (gameOverImage.complete && gameOverImage.naturalWidth > 0) {
-            ctx.drawImage(gameOverImage, (canvas.width - mainWidth) / 2 + 75, startY, mainWidth, mainHeight);
+            ctx.drawImage(gameOverImage, (canvas.width - mainWidth) / 2 + 90, startY, mainWidth, mainHeight);
         }
 
         if (respawnImage.complete && respawnImage.naturalWidth > 0) {
