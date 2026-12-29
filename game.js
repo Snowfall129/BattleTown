@@ -36,7 +36,7 @@ for (let i = 2; i <= 12; i++) {
 // jump 
 
 let isJumping = false;
-letjumpFrameIndex = 0;
+let jumpFrameIndex = 0;
 let jumpFrameTimer = 0;
 
 // hearts n health
