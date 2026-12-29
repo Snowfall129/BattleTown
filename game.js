@@ -270,13 +270,13 @@ function gameLoop()  {
         // hitting bottom
 
         else if (
-            playerX + 26 > platform.x &&
-            playerX < platform.x + platform.width &&
+            hitboxX + hitboxWidth > platform.x &&
+            hitboxX < platform.x + platform.width &&
             playerVelocityY < 0 &&
-            previousPlayerY - 36 >= platform.y + platform.height &&
-            playerY - 36 <= platform.y + platform.height
+            previousPlayerY - 32 >= platform.y + platform.height &&
+            playerY - 32 <= platform.y + platform.height
         ) {
-            playerY = platform.y + platform.height + 36;
+            playerY = platform.y + platform.height + 32;
             playerVelocityY = 0;
         }
 
@@ -285,10 +285,10 @@ function gameLoop()  {
         else if (
             overlapsY &&
             movingRight &&
-            previousPlayerX + 26 <= platform.x &&
-            playerX + 26 >= platform.x
+            previousPlayerX + hitboxOffsetX + hitboxWidth >= platform.x &&
+            hitboxX + hitboxWidth >= platform.x
         ) {
-            playerX = platform.x - 26;
+            playerX = platform.x - hitboxOffsetX - hitboxWidth;
         }
 
         // hitting right side
@@ -296,10 +296,10 @@ function gameLoop()  {
         else if (
             overlapsY &&
             movingLeft &&
-            previousPlayerX >= platform.x + platform.width &&
-            playerX <= platform.x + platform.width 
+            previousPlayerX + hitboxOffsetX >= platform.x + platform.width &&
+            hitboxX <= platform.x + platform.width
         ) {
-            playerX = platform.x + platform.width;
+            playerX = platform.x + platform.width - hitboxOffsetX
         }
     }
 
@@ -496,7 +496,7 @@ function gameLoop()  {
     if (isJumping) {
         jumpFrameTimer++;
 
-        if (jumpFrameTimer >= 4) {
+        if (jumpFrameTimer >= 6) {
             jumpFrameTimer = 0;
 
             if (jumpFrameIndex < jumpFrames.length - 1) {
