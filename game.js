@@ -396,7 +396,7 @@ function gameLoop()  {
         const respawnHeight = respawnImage.naturalHeight * respawnScale;
 
         const gap = 15;
-        const totalHeight = mainHeight + gap + repspawnHeight;
+        const totalHeight = mainHeight + gap + respawnHeight;
         const startY = (canvas.height - totalHeight) / 2;
 
         if (winImage.complete && winImage.naturalWidth > 0) {
@@ -434,7 +434,7 @@ function gameLoop()  {
         const respawnHeight = respawnImage.naturalHeight * respawnScale;
 
         const gap = 15;
-        const totalHeight = mainHeight + gap + repspawnHeight;
+        const totalHeight = mainHeight + gap + respawnHeight;
         const startY = (canvas.height - totalHeight) / 2;
 
         if (gameOverImage.complete && gameOverImage.naturalWidth > 0) {
