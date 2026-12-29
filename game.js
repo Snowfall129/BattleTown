@@ -376,15 +376,30 @@ function gameLoop()  {
     // game win screen
 
     if (gameWon) {
-        ctx.drawImage(winImage, canvas.width / 2 - 70, canvas.height / 2 - 70, 140, 140);
-        ctx.drawImage(respawnImage, canvas.width / 2 - 70, canvas.height / 2 + 75,140, 50);
+        ctx.fillstyle = "#6a77ac";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.drawImage(winImage, canvas.width / 2 - 140, canvas.height / 2 - 150, 280, 280);
+
+        const respawnWidth = 260;
+        const respawnHeight = respawnImage.naturalHeight / respawnImage.naturalWidth * respawnWidth;
+        ctx.drawImage(respawnImage, canvas.width / 2 - respawnWidth / 2, canvas.height / 2 + 140, respawnWidth, respawnHeight);
+
+        requestAnimationFrame(gameLoop);
+        return;
     }
 
     // game over screen
 
     if (gameOver) {
-        ctx.drawImage(gameOverImage, canvas.width / 2 - 70, canvas.height / 2 - 70, 140, 140);
-        ctx.drawImage(respawnImage, canvas.width / 2 - 70, canvas.height / 2 + 75, 140, 50);
+        ctx.fillStyle = "#6a77ac";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.drawImage(gameOverImage, canvas.width / 2 - 140, canvas.height / 2 - 150, 280, 280);
+
+        const respawnWidth = 260;
+        const respawnHeight = respawnImage.naturalHeight / respawnImage.naturalWidth * respawnWidth;
+        ctx.drawImage(respawnImage, canvas.width / 2 - respawnWidth / 2, canvas.height / 2 + 140, respawnWidth, respawnHeight);
 
         requestAnimationFrame(gameLoop);
         return;
