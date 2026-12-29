@@ -527,7 +527,10 @@ function jump() {
     if (isGrounded) {
         playerVelocityY = -12;
         isGrounded = false;
+
         isJumping = true;
+        jumpFrameIndex = 0;
+        jumpFrameTimer = 0;
     }
 }
 
