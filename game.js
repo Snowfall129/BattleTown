@@ -613,7 +613,7 @@ function moveRight() {
 
 document.addEventListener("keydown", function(event) {
 
-    if (gameOver && event.code === "KeyR") {
+    if (gameOver || gameWon && event.code === "KeyR") {
         currentLevel = 1;
         activePlatforms = platforms;
 
