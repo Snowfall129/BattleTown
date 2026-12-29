@@ -25,6 +25,20 @@ const playerImage = new Image();
 playerImage.src = "./New Piskel-1.png (1).png"; 
 const playerSpeed = 7;
 
+const jumpFrames = [];
+
+for (let i = 2; i <= 12; i++) {
+    const frame = new Image();
+    frame.src = './New Piskel-${i}.png.png';
+    jumpFrames.push(frame);
+}
+
+// jump 
+
+let isJumping = false;
+letjumpFrameIndex = 0;
+let jumpFrameTimer = 0;
+
 // hearts n health
 
 let playerHealth = 3;
@@ -181,6 +195,20 @@ const portal = {
 let playerVelocityY = 0;
 const gravity = 0.6;
 
+// jump animation
+
+if (isJumping) {
+    jumpFrameTimer++;
+
+    if (jumpFrameTimer >= 5) {
+        jumpFrameTimer = 0;
+
+        if (jumpFrameIndex < jumpFrames.length - 1) {
+            jumpFrameIndex++;
+        }
+    }
+}
+
 // on ground yes or no ?? check
 
 let isGrounded = false;
@@ -239,6 +267,7 @@ function gameLoop()  {
             playerY = platform.y - hitboxOffsetY - hitboxHeight;
             playerVelocityY = 0;
             isGrounded = true;
+            isJumping = false;
         }
 
         // hitting bottom
@@ -415,8 +444,9 @@ function gameLoop()  {
 
     // draw player
 
-    ctx.drawImage(playerImage, 4, 21, 6, 8, playerX, playerY - 10, 26, 35);
+    const currentImage = isJumping ? jumpFrames[jumpFrameIndex] : playerImage;
 
+    ctx.drawImage(currentImage, 4, 21, 6, 8, playerX, playerY - 10, 26, 35);
 
     // draw pellets
 
@@ -497,6 +527,7 @@ function jump() {
     if (isGrounded) {
         playerVelocityY = -12;
         isGrounded = false;
+        isJumping = true;
     }
 }
 
