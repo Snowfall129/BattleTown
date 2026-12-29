@@ -404,7 +404,7 @@ function gameLoop()  {
         }
 
         if (respawnImage.complete && respawnImage.naturalWidth > 0) {
-            ctx.drawImage(respawnImage, (canvas.width - respawnWidth) / 2, startY + mainHeight + gap, respawnWidth, respawnHeight);
+            ctx.drawImage(respawnImage, (canvas.width - respawnWidth) / 2, canvas.height - respawnHeight - 35, respawnWidth, respawnHeight);
         }
 
         requestAnimationFrame(gameLoop);
@@ -442,7 +442,7 @@ function gameLoop()  {
         }
 
         if (respawnImage.complete && respawnImage.naturalWidth > 0) {
-            ctx.drawImage(respawnImage, (canvas.width - respawnWidth) / 2, startY + mainHeight + gap, respawnWidth, respawnHeight);
+            ctx.drawImage(respawnImage, (canvas.width - respawnWidth) / 2, canvas.height - respawnHeight - 35, respawnWidth, respawnHeight);
         }
 
         requestAnimationFrame(gameLoop);
