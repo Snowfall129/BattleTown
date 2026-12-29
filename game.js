@@ -195,20 +195,6 @@ const portal = {
 let playerVelocityY = 0;
 const gravity = 0.6;
 
-// jump animation
-
-if (isJumping) {
-    jumpFrameTimer++;
-
-    if (jumpFrameTimer >= 12) {
-        jumpFrameTimer = 0;
-
-        if (jumpFrameIndex < jumpFrames.length - 1) {
-            jumpFrameIndex++;
-        }
-    }
-}
-
 // on ground yes or no ?? check
 
 let isGrounded = false;
@@ -442,6 +428,20 @@ function gameLoop()  {
         }
     }
 
+    // jump animation
+
+    if (isJumping) {
+        jumpFrameTimer++;
+
+        if (jumpFrameTimer >= 12) {
+            jumpFrameTimer = 0;
+
+            if (jumpFrameIndex < jumpFrames.length - 1) {
+                jumpFrameIndex++;
+            }
+        }
+    }
+    
     // draw player
 
     const currentImage = isJumping ? jumpFrames[jumpFrameIndex] : playerImage;
