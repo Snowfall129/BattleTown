@@ -433,7 +433,7 @@ function gameLoop()  {
     if (isJumping) {
         jumpFrameTimer++;
 
-        if (jumpFrameTimer >= 12) {
+        if (jumpFrameTimer >= 4) {
             jumpFrameTimer = 0;
 
             if (jumpFrameIndex < jumpFrames.length - 1) {
@@ -446,7 +446,11 @@ function gameLoop()  {
 
     const currentImage = isJumping ? jumpFrames[jumpFrameIndex] : playerImage;
 
-    ctx.drawImage(currentImage, 4, 21, 6, 8, playerX, playerY - 10, 26, 35);
+    if (isJumping) {
+        ctx.drawImage(currentImage,playerX, playerY - 10, 26, 35);
+    } else {
+        ctx.drawImage(currentImage, 4, 21, 6, 8, playerX, playerY - 10, 26, 35);
+    }
 
     // draw pellets
 
