@@ -400,7 +400,7 @@ function gameLoop()  {
         const startY = (canvas.height - totalHeight) / 2 + 110;
 
         if (winImage.complete && winImage.naturalWidth > 0) {
-            ctx.drawImage(winImage, (canvas.width - mainWidth) / 2 + 95, startY, mainWidth, mainHeight);
+            ctx.drawImage(winImage, (canvas.width - mainWidth) / 2 + 120, startY, mainWidth, mainHeight);
         }
 
         if (respawnImage.complete && respawnImage.naturalWidth > 0) {
