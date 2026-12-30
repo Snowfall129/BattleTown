@@ -702,7 +702,11 @@ function gameLoop()  {
 
             // keep centered
 
-            const drawX = playerX + (26 - drawWidth) / 2;
+            const scale = drawHeight / chosenImage.naturalHeight;
+
+            const visibleCenterX = runAnimationDirection === "right" ? 4 : 11;
+
+            const drawX = playerX + 13 - visibleCenterX * scale;
 
             ctx.drawImage(chosenImage, drawX, playerY + 42 - drawHeight, drawWidth, drawHeight);
 
@@ -728,6 +732,11 @@ function gameLoop()  {
         ctx.arc(pellet.x, pellet.y, pellet.radius, 0, Math.PI * 2);
         ctx.fill();
     }
+
+    // bug testing
+
+    ctx.fillStyle = "red";
+    ctx.fillRect(player - 8, playerY + 20, 5,  5);
 
     // draw platform
 
