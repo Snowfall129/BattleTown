@@ -27,6 +27,22 @@ const playerSpeed = 7;
 
 const jumpFrames = [];
 
+// left and right animation
+
+const leftRunFrames = [];
+const rightRunFrames = [];
+
+for (let i = 1; i <=7; i++) {
+
+    const leftFrame = new Image();
+    leftFrame.src = `./left ${i}.png`;
+    leftRunFrames.push(leftFrame);
+
+    const rightFrame = new Image();
+    rightFrame.src = `./right ${i}.png`;
+    rightRunFrames.push(rightFrame);
+}
+
 for (let i = 2; i <= 11; i++) {
     const frame = new Image();
     frame.src = `./New Piskel-${i}.png.png`;
@@ -247,6 +263,102 @@ const gravity = 0.6;
 
 let isGrounded = false;
 
+// run animation settings
+
+let runAnimationDirection = "right";
+let runAnimationPhase = "idle";
+let runAnimationFrame = 0;
+let runAnimationTimer = 0;
+
+const runAnimationFrameDelay = 6;
+
+// 67 update running animation
+
+function updateRunAnimation() {
+
+    const requestedDirection = 
+    movingLeft && !movingRight ? "left" :
+    movingRight && !movingLeft ? "right" : null;
+
+    // no running while jump
+
+    if (isJumping || !isGrounded) {
+
+        runAnimationPhase = "idle";
+        runAnimationFrame = 0;
+        runAnimationTimer = 0;
+
+        return;
+    }
+
+    // player is run
+    if (requestedDirection) {
+        if(
+            runAnimationDirection !== requestedDirection ||
+            runAnimationPhase === "idle" ||
+            runAnimationPhase === "stop"
+        ) {
+            runAnimationDirection = requestedDirection;
+            runAnimationPhase = "start";
+            runAnimationFrame = 0;
+            runAnimationTimer = 0;
+
+            return;
+        }
+
+        runAnimationTimer++;
+
+        if (runAnimationTimer >= runAnimationFrameDelay) {
+
+            runAnimationTimer = 0;
+
+            // next frame 1 --> 2
+
+            if (runAnimationPhase === "start") {
+                runAnimationPhase = "loop";
+                runAnimationFrame = 1;
+            }
+
+            // loop frames 2-6
+
+            else if (runAnimationPhase === "loop") {
+
+                runAnimationFrame++;
+
+                if (runAnimationFrame > 5) {
+                    runAnimationFrame = 1;
+                }
+            }
+        }
+
+        return;
+    }
+
+    // player stop running
+
+    if(
+        runAnimationPhase === "start" ||
+        runAnimationPhase === "loop"
+    ) {
+        runAnimationPhase = "stop";
+        runAnimationFrame = 6;
+        runAnimationTimer = 0;
+    }
+
+    // frame 7
+
+    else if (runAnimationPhase === "stop") {
+
+        runAnimationTimer++
+
+        if (runAnimationTimer >= runAnimationFrameDelay) {
+            runAnimationPhase = "idle";
+            runAnimationFrame = 0;
+            runAnimationTimer = 0;
+        }
+    }
+}
+
 // things that happen over and over in the game ( gameloop ) you see
 
 function gameLoop()  {
@@ -393,6 +505,7 @@ function gameLoop()  {
         playerY = canvas.height - hitboxHeight - hitboxOffsetY;
         playerVelocityY = 0;
         isGrounded = true;
+        isJumping = false;
     }
 
     // keep player inside left & right of canvas
@@ -545,11 +658,44 @@ function gameLoop()  {
         }
     }
     
+    // no
+
+    // update running animation
+
+    updateRunAnimation();
+
     // draw player
 
-    const currentImage = isJumping ? jumpFrames[jumpFrameIndex] : playerImage;
+    let chosenImage = playerImage;
 
-    ctx.drawImage(currentImage, 4, 15, 6, 14, playerX, playerY - 36, 26, 61);
+    // jumping priority
+
+    if (isJumping) {
+        chosenImage = jumpFrames[jumpFrameIndex];
+    }
+
+    // running when ground
+
+    else if (isGrounded && runAnimationPhase !== "idle") {
+        
+        const runFrames = 
+        runAnimationDirection === "left"
+        ? leftRunFrames
+        : rightRunFrames;
+
+        chosenImage = runFrames[runAnimationFrame];
+    }
+
+    // img load fallback
+
+    const currentImage = 
+    chosenImage.complete && chosenImage.naturalWidth > 0
+    ? chosenImage
+    : playerImage;
+
+    if (currentImage.complete && currentImage.naturalWidth > 0) {
+        ctx.drawImage(currentImage, 4, 15, 6, 14, playerX, playerY - 36, 26, 61);
+    }
 
     // draw pellets
 
