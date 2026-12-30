@@ -341,7 +341,7 @@ function updateRunAnimation() {
         runAnimationPhase === "loop"
     ) {
         runAnimationPhase = "stop";
-        runAnimationFrame = 6;
+        runAnimationFrame = 0;
         runAnimationTimer = 0;
     }
 
@@ -707,6 +707,7 @@ function gameLoop()  {
             ctx.drawImage(chosenImage, drawX, playerY + 42 - drawHeight, drawWidth, drawHeight);
 
         } else {
+
             // idle and jumping crop
 
             ctx.drawImage(chosenImage, 4, 15, 6, 14, playerX, playerY - 36, 26, 61);
@@ -716,18 +717,6 @@ function gameLoop()  {
 
         ctx.drawImage(playerImage, 4, 15, 6, 14, playerX, playerY - 36, 26, 61);
 
-    }
-
-
-    // img load fallback
-
-    const currentImage = 
-    chosenImage.complete && chosenImage.naturalWidth > 0
-    ? chosenImage
-    : playerImage;
-
-    if (currentImage.complete && currentImage.naturalWidth > 0) {
-        ctx.drawImage(currentImage, 4, 15, 6, 14, playerX, playerY - 36, 26, 61);
     }
 
     // draw pellets
