@@ -767,9 +767,7 @@ function gameLoop()  {
     ctx.fillStyle = "white";
 
     for (const pellet of pellets) {
-        ctx.beginPath();
-        ctx.arc(pellet.x, pellet.y, pellet.radius, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(pellet.x - pellet.radius, pellet.y - pellet.radius, pellet.radius * 2, pellet.radius * 2);
     }
 
     // draw platform
@@ -785,7 +783,7 @@ function gameLoop()  {
     if (currentLevel === 2) {
         ctx.fillStyle = "#5e6ba1";
         ctx.fillRect(turret.x, turret.y, turret.width, turret.height);
-        ctx.strokeStyle = "white";
+        ctx.strokeStyle = "#5e6ba1";
         ctx.lineWidth = 1;
         ctx.strokeRect(turret.x, turret.y, turret.width, turret.height);
     }
