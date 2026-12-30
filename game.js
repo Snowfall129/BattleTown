@@ -667,7 +667,7 @@ function gameLoop()  {
     // draw player
 
     let chosenImage = playerImage;
-    let isRunFrame = aflse; 
+    let isRunFrame = false; 
 
     // jumping priority
 
