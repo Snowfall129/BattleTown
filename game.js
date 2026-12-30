@@ -34,6 +34,13 @@ const jumpFrameBottoms = [
     27, 28, 29, 29, 29
 ];
 
+// some padding ig
+
+const jumpFrameTopAfterAlignment = [
+    6, 5, 5, 6, 6, 
+    6, 6, 6, 7, 6
+];
+
 // left and right animation
 
 const leftRunFrames = [];
@@ -503,8 +510,12 @@ function gameLoop()  {
 
     // keep player inside top & bottom of canvas
 
-    if (playerY - 36 < 0) {
-        playerY = 36;
+    const jumpTopOffset = isJumping
+    ? jumpFrameTopAfterAlignment(jumpFrameIndex) * (61 / 14)
+    : 0;
+
+    if (playerY - 36 + jumpTopOffset < 0) {
+        playerY = 36 - jumpTopOffset;
         playerVelocityY = 0;
     }
 
