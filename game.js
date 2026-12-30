@@ -503,8 +503,8 @@ function gameLoop()  {
 
     // keep player inside top & bottom of canvas
 
-    if (playerY + hitboxOffsetY < 0) {
-        playerY = -hitboxOffsetY;
+    if (playerY - 36 < 0) {
+        playerY = 36;
         playerVelocityY = 0;
     }
 
