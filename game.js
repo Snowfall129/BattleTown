@@ -667,6 +667,7 @@ function gameLoop()  {
     // draw player
 
     let chosenImage = playerImage;
+    let isRunFrame = aflse; 
 
     // jumping priority
 
@@ -684,7 +685,28 @@ function gameLoop()  {
         : rightRunFrames;
 
         chosenImage = runFrames[runAnimationFrame];
+        isRunFrame = true;
     }
+
+    // draw selected img
+
+    if (chosenImage.complete && chosenImage.naturalWidth > 0) {
+
+        if (isRunFrame) {
+
+            // fulll image
+
+            ctx.drawImage(chosenImage, playerX, playerY - 36, 26, 61);
+
+        } else {
+            // idle and jumping crop
+
+            ctx.drawImage(chosenImage, 4, 15, 6, 14, playerX, playerY - 36, 26, 61);
+        }
+    }  else if (playerImage.complete && playerImage.naturalWidth > 0) {
+        ctx.drawImage(playerImage, 4, 15, 6, 14, playerX, playerY - 36, 26, 61);
+    }
+
 
     // img load fallback
 
