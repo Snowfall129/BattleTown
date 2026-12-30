@@ -27,6 +27,13 @@ const playerSpeed = 7;
 
 const jumpFrames = [];
 
+// bottom alignment for jump frames
+
+const jumpFrameBottoms = [
+    29, 28, 26, 24, 26, 
+    27, 28, 29, 29, 29
+];
+
 // left and right animation
 
 const leftRunFrames = [];
@@ -657,9 +664,6 @@ function gameLoop()  {
             }
         }
     }
-    
-    // no
-
     // update running animation
 
     updateRunAnimation();
@@ -710,11 +714,35 @@ function gameLoop()  {
 
             ctx.drawImage(chosenImage, drawX, playerY + 42 - drawHeight, drawWidth, drawHeight);
 
-        } else {
+        } else if (isJumping) {
 
-            // idle and jumping crop
+            // align jump frames with hitbox
 
-            ctx.drawImage(chosenImage, 4, 15, 6, 14, playerX, playerY - 36, 26, 61);
+            const jumpDrawHeight = 61;
+
+            const jumpOffsetY  =
+            (29 - jumpFrameBottoms[jumpFrameIndex]) *
+            (jumpDrawHeight / 14);
+
+            ctx.drawImage(
+                chosenImage,
+                4, 15, 6, 14, 
+                playerX, 
+                playerY - 36 + jumpOffsetY,
+                26, 61
+            );
+
+        }
+        else {
+            
+            // idle animation
+
+            ctx.drawImage(
+                chosenImage, 
+                4, 15, 6, 14,
+                playerX, playerY - 36,
+                26, 61  
+            );
         }
 
     }  else if (playerImage.complete && playerImage.naturalWidth > 0) {
