@@ -429,10 +429,10 @@ function gameLoop()  {
             playerX + 26 > platform.x &&
             playerX < platform.x + platform.width &&
             playerVelocityY < 0 &&
-            previousPlayerY - 20 >= platform.y + platform.height &&
-            playerY - 20 <= platform.y + platform.height
+            previousPlayerY - 10 >= platform.y + platform.height &&
+            playerY - 10 <= platform.y + platform.height
         ) {
-            playerY = platform.y + platform.height + 36;
+            playerY = platform.y + platform.height + 10;
             playerVelocityY = 0;
             break;
         }
