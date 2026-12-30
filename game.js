@@ -696,7 +696,7 @@ function gameLoop()  {
 
             // fulll image croppy
 
-            const drawHeight = 61;
+            const drawHeight = 80;
 
             const drawWidth = chosenImage.naturalWidth * (drawHeight / chosenImage.naturalHeight);
 
@@ -704,7 +704,7 @@ function gameLoop()  {
 
             const drawX = playerX + (26 - drawWidth) / 2;
 
-            ctx.drawImage(chosenImage, drawX, playerY - 36, drawWidth, drawHeight);
+            ctx.drawImage(chosenImage, drawX, playerY + 35 - drawHeight, drawWidth, drawHeight);
 
         } else {
             // idle and jumping crop
