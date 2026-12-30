@@ -772,13 +772,6 @@ function gameLoop()  {
         ctx.fill();
     }
 
-    // bug testing
-
-    ctx.strokeStyle = "red";
-    ctx.lineWidthy = 1;
-
-    ctx.strokeRect(playerX + hitboxOffsetX, playerY + hitboxOffsetY, hitboxWidth, hitboxHeight);
-
     // draw platform
 
     ctx.fillStyle = "#46517d";
