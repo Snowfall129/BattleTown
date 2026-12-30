@@ -511,7 +511,7 @@ function gameLoop()  {
     // keep player inside top & bottom of canvas
 
     const jumpTopOffset = isJumping
-    ? jumpFrameTopAfterAlignment(jumpFrameIndex) * (61 / 14)
+    ? jumpFrameTopAfterAlignment[jumpFrameIndex] * (61 / 14)
     : 0;
 
     if (playerY - 36 + jumpTopOffset < 0) {
