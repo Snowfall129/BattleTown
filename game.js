@@ -736,7 +736,7 @@ function gameLoop()  {
     // bug testing
 
     ctx.fillStyle = "red";
-    ctx.fillRect(player - 8, playerY + 20, 5,  5);
+    ctx.fillRect(playerX - 8, playerY + 20, 5,  5);
 
     // draw platform
 
