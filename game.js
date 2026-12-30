@@ -694,17 +694,28 @@ function gameLoop()  {
 
         if (isRunFrame) {
 
-            // fulll image
+            // fulll image croppy
 
-            ctx.drawImage(chosenImage, playerX, playerY - 36, 26, 61);
+            const drawHeight = 61;
+
+            const drawWidth = chosenImage.naturalWidth * (drawHeight / chosenImage.naturalHeight);
+
+            // keep centered
+
+            const drawX = playerX + (26 - drawWidth) / 2;
+
+            ctx.drawImage(chosenImage, drawX, playerY - 36, drawWidth, drawHeight);
 
         } else {
             // idle and jumping crop
 
             ctx.drawImage(chosenImage, 4, 15, 6, 14, playerX, playerY - 36, 26, 61);
         }
+
     }  else if (playerImage.complete && playerImage.naturalWidth > 0) {
+
         ctx.drawImage(playerImage, 4, 15, 6, 14, playerX, playerY - 36, 26, 61);
+
     }
 
 
