@@ -88,17 +88,17 @@ leaveImage.src = "./leave.png"
 // title screen button
 
 const playButton = {
-    x: 380,
-    y: 320, 
-    width: 240,
-    height: 65
+    x: 410,
+    y: 370, 
+    width: 180,
+    height: 48
 };
 
 const leaveButton = {
-    x: 380, 
-    y: 410, 
-    width: 240, 
-    height: 65
+    x: 410, 
+    y: 435, 
+    width: 180, 
+    height: 48
 };
 
 // jump 
@@ -455,7 +455,7 @@ function gameLoop() {
             ctx.drawImage(
                 playImage,
                 9, 9, 20, 5,
-                425, 333, 150, 38
+                450, 381, 100, 25
             );
         }
 
@@ -465,7 +465,7 @@ function gameLoop() {
             ctx.drawImage(
                 leaveImage,
                 9, 10, 24, 5,
-                425, 427, 150, 31
+                450, 449, 100, 21
             );
         }
 
