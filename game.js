@@ -178,8 +178,8 @@ function updateScreenSize() {
 
         digit.src  = "./" + screenSizeImages[character];
 
-        digit.style.width = "11px";
-        digit.style.height = "14px";
+        digit.style.width = "14px";
+        digit.style.height = "18px";
         digit.style.imageRendering = "pixelated";
 
         screenSizeDisplay.appendChild(digit);
@@ -528,7 +528,7 @@ function gameLoop() {
         const rightPadding = 50 - visibleRightEdge[labelFile];
 
         screenLabel.style.transform =
-        `translateX(${rightPadding * 2.25}px)`;
+        `translateX(${rightPadding * 3}px)`;
 
     }
 
