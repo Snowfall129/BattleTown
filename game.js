@@ -506,7 +506,7 @@ function gameLoop() {
 
         // button bg
 
-        ctx.fillStyle = "#475384";
+        ctx.fillStyle = "#566398";
 
         ctx.fillRect(
             playButton.x,
@@ -950,9 +950,9 @@ function gameLoop() {
     // draw level 2 turret 
 
     if (currentLevel === 2) {
-        ctx.fillStyle = "#475384";
+        ctx.fillStyle = "#566398";
         ctx.fillRect(turret.x, turret.y, turret.width, turret.height);
-        ctx.strokeStyle = "#475384";
+        ctx.strokeStyle = "#566398";
         ctx.lineWidth = 1;
         ctx.strokeRect(turret.x, turret.y, turret.width, turret.height);
     }
