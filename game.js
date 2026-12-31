@@ -178,8 +178,8 @@ function updateScreenSize() {
 
         digit.src  = "./" + screenSizeImages[character];
 
-        digit.style.width = "15px";
-        digit.style.height = "18px";
+        digit.style.width = "11px";
+        digit.style.height = "14px";
         digit.style.imageRendering = "pixelated";
 
         screenSizeDisplay.appendChild(digit);
@@ -482,6 +482,37 @@ function updateRunAnimation() {
 // things that happen over and over in the game ( gameloop ) you see
 
 function gameLoop() {
+
+    // update screen label
+
+    let labelFile;
+
+    if (titleScreen) {
+        labelFile =  "title screen.png";
+    }
+    else if (gameWon) {
+        labelFile = "win screen.png";
+    }
+    else if (gameOver) {
+        labelFile = "death screen.png";
+    }
+    else if (currentLevel === 1) {
+        labelFile = "level 1.png";
+    }
+    else if (currentLevel === 2) {
+        labelFile = "level 2.png";
+    }
+    else if  (currentLevel === 3) {
+        labelFile = "level 3.png";
+    }
+
+    const labelPath = "./" + labelFile;
+
+    const screenLabel = document.getElementById("screenLabel");
+
+    if (screenLabel.getAttribute("src") !== labelPath) {
+        screenLabel.src = labelPath; 
+    }
 
     // title screen
 

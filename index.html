@@ -24,8 +24,9 @@
 
         .credits {
             display:  block;
-            width: 300px;
-            height: auto;
+            height: 14px;
+            width: auto;
+            max-width: 100%;
             align-self: flex-start;
             margin-bottom: 3px;
             image-rendering: pixelated;
@@ -46,16 +47,38 @@
             margin-top: 3px;
         }
 
+        .game-topbar {
+            display: flex;
+            justify-content: space between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 3px;
+        }
+
+        .screen-label {
+            height: 14px;
+            width: auto;
+            max-width: 50%;
+            image-rendering: pixelated;
+        }
+
     </style>
 </head>
 <body>
 
     <div class="game-layout">
-        <img
-        src="credits.png"
-        class="credits"
-        alt=""Credits"
-        >
+        <div class="game-topbar">
+
+            <img src="credits.png" class="credits" alt="Credits">
+
+            <img 
+            id="screenLabel"
+            class="screen-label"
+            src="title screen.png"
+            alt="Game status"
+            >
+
+        </div>
 
         <canvas id="game" 
         width="1000" 
