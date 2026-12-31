@@ -461,9 +461,9 @@ function gameLoop() {
 
         // leave :(
 
-        if (leaveImage.complete && playImage.naturalWidth > 0) {
+        if (leaveImage.complete && leaveImage.naturalWidth > 0) {
             ctx.drawImage(
-                playImage,
+                leaveImage,
                 9, 10, 24, 5,
                 425, 427, 150, 31
             );
@@ -1010,7 +1010,7 @@ canvas.addEventListener("click", function(event) {
 
     const rect = canvas.getBoundingClientRect();
 
-    const mouseX = (event.client - rect.left) * (canvas.width / rect.width);
+    const mouseX = (event.clientX - rect.left) * (canvas.width / rect.width);
 
     const mouseY = (event.clientY - rect.top) * (canvas.height / rect.height);
 
