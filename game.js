@@ -1185,7 +1185,19 @@ canvas.addEventListener("click", function(event) {
         canvas.style.cursor = "default";
     }
 
-    // leave button doesnt do anything for now intentionally 
+    // leave button 
+
+
+
+    if (
+        mouseX >= leaveButton.x &&
+        mouseX <= leaveButton.x + leaveButton.width &&
+        mouseY >= leaveButton.y &&
+        mouseY <= leaveButton.y + leaveButton.height
+
+    ) {
+        window.close();
+    }
 
 });
 
