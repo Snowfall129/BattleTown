@@ -10,21 +10,61 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 0;
             background: #46517d;
         }
-        canvas {
-            display: block;
+
+        .game-layout {
             width: 92vw;
             max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+        }
+
+        .credits {
+            display:  block;
+            width: 120px;
+            height: auto;
+            align-self: flex-start;
+            margin-bottom: 3px;
+            image-rendering: pixelated;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
             height: auto;
             max-height: 90vh;
             image-rendering: pixelated;
-            background: #6a77ac
+            background: #6a77ac;
+            border: 1px solid white;
         }
+
+        .hearts {
+            align-self: flex-start;
+            margin-top: 3px;
+        }
+
     </style>
+</head>
 <body>
-    <canvas id="game" width="1000" height="700" style="border: 1px solid rgb(255, 255, 255);"></canvas>
+
+    <div class="game-layout">
+        <img
+        src="credits.png"
+        class="credits"
+        alt=""Credits"
+        >
+
+        <canvas id="game" 
+        width="1000" 
+        height="700" 
+        ></canvas>
+
+    </div>
+
     <script src="game.js"></script>
+    
 </body>
 </html>

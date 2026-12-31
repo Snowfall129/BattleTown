@@ -89,14 +89,18 @@ const maxHealth = 3
 
 const healthDisplay = document.createElement("div");
 
+healthDisplay.className = "hearts";
 healthDisplay.style.display = "flex"
-healthDisplay.style.justifyContent = "center";
+healthDisplay.style.justifyContent = "flex-start";
 healthDisplay.style.alignItems = "center";
+healthDisplay.style.alignSelf = "stretch";
 healthDisplay.style.gap = "3px";
-healthDisplay.style.width = `${canvas.getBoundingClientRect().width}px`;
+healthDisplay.style.width = "100%"
+
 canvas.style.display = "block";
 canvas.style.marginBottom = "0";
-healthDisplay.style.margin = "5px auto 0";
+
+healthDisplay.style.margin = "3px auto 0";
 
 for (let i = 0; i < maxHealth; i++) {
     const square = document.createElement("div");
