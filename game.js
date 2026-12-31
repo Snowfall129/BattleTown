@@ -418,7 +418,7 @@ function gameLoop() {
         // leave :(
 
         if (leaveImage.complete && leaveImage.naturalWidth > 0) {
-            ctx.drawwImage(leaveImage, 9, 10, 24, 5, 380, 490, 240, 50);
+            ctx.drawImage(leaveImage, 9, 10, 24, 5, 380, 490, 240, 50);
         }
 
         requestAnimationFrame(gameLoop);
