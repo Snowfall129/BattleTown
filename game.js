@@ -140,8 +140,81 @@ for (let i = 0; i < maxHealth; i++) {
     healthDisplay.appendChild(square);
 }
 
-canvas.insertAdjacentElement("afterend", healthDisplay);
-healthDisplay.style.display = "none"; 
+// screen res display
+
+const screenSizeDisplay = document.createElement("div");
+
+screenSizeDisplay.style.display = "flex";
+screenSizeDisplay.style.alignItems = "center";
+screenSizeDisplay.style.gap = "1px";
+screenSizeDisplay.style.marginLeft = "auto";
+
+const screenSizeImages = {
+    "0": "zero.png",
+    "1": "one.png",
+    "2": "two.png",
+    "3": "three.png",
+    "4": "four.png",
+    "5": "five.png",
+    "6": "six.png",
+    "7": "seven.png",
+    "8": "eight.png",
+    "9": "nine.png",
+    "x": "times.png"
+};
+
+// update display res
+
+function updateScreenSize() {
+    
+    screenSizeDisplay.replaceChildren();
+
+    const resolution =
+    `${window.screen.width}x${window.screen.height}`;
+
+    for (const character of resolution) {
+
+        const digit = document.createElement("img");
+
+        digit.src  = "./" + screenSizeImages[character];
+
+        digit.style.width = "15px";
+        digit.style.height = "18px";
+        digit.style.imageRendering = "pixelated";
+
+        screenSizeDisplay.appendChild(digit);
+    }
+}
+
+updateScreenSize();
+
+window.addEventListener("resize", updateScreenSize);
+
+// footer under canvas
+
+const gameFooter = document.createElement("div");
+
+gameFooter.style.display = "flex";
+gameFooter.style.justifyContent = "space-between";
+gameFooter.style.alignItems = "center";
+gameFooter.style.width = "100%";
+gameFooter.style.marginTop = "3px";
+
+// keep hearts on left
+
+healthDisplay.style.width = "auto";
+healthDisplay.style.margin = "0";
+healthDisplay.style.alignSelf = "auto";
+
+// both in footer
+
+gameFooter.appendChild(healthDisplay);
+gameFooter.appendChild(screenSizeDisplay);
+
+canvas.insertAdjacentElement("afterend", gameFooter);
+
+// hide hearts till game starts
+healthDisplay.style.display = "none";
 
 // update health
 
