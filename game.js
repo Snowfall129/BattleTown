@@ -85,6 +85,22 @@ playImage.src = "./play.png";
 const leaveImage = new Image();
 leaveImage.src = "./leave.png"
 
+// title screen button
+
+const playButton = {
+    x: 380,
+    y: 320, 
+    width: 240,
+    height: 65
+};
+
+const leaveButton = {
+    x: 380, 
+    y: 410, 
+    width: 240, 
+    height: 65
+};
+
 // jump 
 
 let isJumping = false;
@@ -394,31 +410,63 @@ function updateRunAnimation() {
 
 function gameLoop() {
 
-    if (titleScreen) {
+    // title screen
 
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (titleScreen) {
 
         ctx.fillStyle = "#6a77ac";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         ctx.imageSmoothingEnabled = false;
+        
+        canvas.style.cursor = "pointer";
 
-        // title
+        // jump title
 
         if (titleImage.complete && titleImage.naturalWidth > 0) {
-            ctx.drawImage(titleImage, 2, 6, 40, 11, 300, 150, 400, 110);
+            ctx.drawImage(
+                titleImage,
+                2, 6, 40, 11,
+                300, 150, 400, 110
+            );
         }
+
+        // button bg
+
+        ctx.fillStyle = "#5e6ba1";
+
+        ctx.fillRect(
+            playButton.x,
+            playButton.y,
+            playButton.width,
+            playButton.height
+        );
+
+        ctx.fillRect(
+            leaveButton.x,
+            leaveButton.y, 
+            leaveButton.width,
+            leaveButton.height
+        );
 
         // play :)
 
         if (playImage.complete && playImage.naturalWidth > 0) {
-            ctx.drawImage(playImage, 9, 9, 20, 5, 400, 300, 200, 50);
+            ctx.drawImage(
+                playImage,
+                9, 9, 20, 5,
+                425, 333, 150, 38
+            );
         }
 
         // leave :(
 
-        if (leaveImage.complete && leaveImage.naturalWidth > 0) {
-            ctx.drawImage(leaveImage, 9, 10, 24, 5, 380, 490, 240, 50);
+        if (leaveImageImage.complete && playImage.naturalWidth > 0) {
+            ctx.drawImage(
+                playImage,
+                9, 10, 24, 5,
+                425, 427, 150, 31
+            );
         }
 
         requestAnimationFrame(gameLoop);
@@ -969,10 +1017,10 @@ canvas.addEventListener("click", function(event) {
     // play button 
 
     if (
-        mouseX >= 350 &&
-        mouseX <= 650 &&
-        mouseY >= 360 &&
-        mouseU <= 470
+        mouseX >= playButton.x &&
+        mouseX <= playButton.x + playButton.width &&
+        mouseY >= playButton.y &&
+        mouseY <= playButton.y + playButton.height
     ) {
         titleScreen = false; 
 
@@ -987,13 +1035,13 @@ canvas.addEventListener("click", function(event) {
 
         isGrounded = false;
         isJumping = false; 
+
         jumpFrameIndex = 0;
         jumpFrameTimer = 0;
 
         movingLeft = false;
         movingRight = false;
 
-        runAnimationDirection = "right";
         runAnimationPhase = "idle";
         runAnimationFrame = 0;
         runAnimationTimer = 0;
@@ -1011,9 +1059,11 @@ canvas.addEventListener("click", function(event) {
 
         gameWon = false;
         gameOver  = false;
+
+        canvas.style.cursor = "default";
     }
 
-    // leave button doesnt do anything for now
+    // leave button doesnt do anything for now intentionally 
 
 });
 
