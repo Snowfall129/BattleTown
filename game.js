@@ -74,6 +74,17 @@ gameOverImage.src = "./game over.png";
 const respawnImage = new Image();
 respawnImage.src = "./press r to respawn.png";
 
+// title screen stuff
+
+const titleImage = new Image();
+titleImage.src = "./title jump.png";
+
+const playImage = new Image();
+playImage.src = "./play.png";
+
+const leaveImage = new Image();
+leaveImage.src = "./leave.png"
+
 // jump 
 
 let isJumping = false;
@@ -114,6 +125,7 @@ for (let i = 0; i < maxHealth; i++) {
 }
 
 canvas.insertAdjacentElement("afterend", healthDisplay);
+healthDisplay.style.display = "none"; 
 
 // update health
 
@@ -130,6 +142,7 @@ updateHealthDisplay();
 
 let gameWon = false;
 let gameOver = false;
+let titleScreen = true;
 
 // keeb pressing stats
 
@@ -379,7 +392,38 @@ function updateRunAnimation() {
 
 // things that happen over and over in the game ( gameloop ) you see
 
-function gameLoop()  {
+function gameLoop() {
+
+    if (titleScreen) {
+
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#6a77ac";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.imageSmoothingEnabled = false;
+
+        // title
+
+        if (itleImage.complete && titleImage.naturalWidth > 0) {
+            ctx.drawImage(titleImage, 2, 6, 40, 11, 300, 150, 400, 110);
+        }
+
+        // play :)
+
+        if (playImage.complete && playImage.naturalWidth > 0) {
+            ctx.drawImage(playImage, 9, 9, 20, 5, 400, 300, 200, 50);
+        }
+
+        // leave :(
+
+        if (leaveImage.complete && leaveImage.naturalWidth > 0) {
+            ctx.drawwImage(leaveImage, 9, 10, 24, 5, 380, 490, 240, 50);
+        }
+
+        requestAnimationFrame(gameLoop);
+        return;
+    }
 
     // reset if on ground or not
 
@@ -908,6 +952,69 @@ document.addEventListener("keyup", function(event) {
     if (event.code === "KeyD" || event.code === "ArrowRight") {
         movingRight = false;
     }
+});
+
+// title screen mouse ctrl 
+
+canvas.addEventListener("click", function(event) {
+
+    if (!titleScreen) return;
+
+    const rect = canvas.getBoundingClientRect();
+
+    const mouseX = (event.client - rect.left) * (canvas.width / rect.width);
+
+    const mouseY = (event.clientY - rect.top) * (canvas.height / rect.height);
+
+    // play button 
+
+    if (
+        mouseX >= 350 &&
+        mouseX <= 650 &&
+        mouseY >= 360 &&
+        mouseU <= 470
+    ) {
+        titleScreen = false; 
+
+        // go lvl 1
+
+        currentLevel = 1;
+        activePlatforms = platforms;
+
+        playerX = 100; 
+        playerY = 620;
+        playerVelocityY = 0;
+
+        isGrounded = false;
+        isJumping = false; 
+        jumpFrameIndex = 0;
+        jumpFrameTimer = 0;
+
+        movingLeft = false;
+        movingRight = false;
+
+        runAnimationDirection = "right";
+        runAnimationPhase = "idle";
+        runAnimationFrame = 0;
+        runAnimationTimer = 0;
+
+        // restore health
+
+        playerHealth = maxHealth;
+        updateHealthDisplay();
+        healthDisplay.style.display = "flex";
+
+        // reset pellets
+
+        pellets = [];
+        lastShotTime = Date.now();
+
+        gameWon = false;
+        gameOver  = false;
+    }
+
+    // leave button doesnt do anything for now
+
 });
 
 // start game :)
