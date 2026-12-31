@@ -28,7 +28,7 @@
             width: auto;
             max-width: 100%;
             align-self: flex-start;
-            margin-bottom: 2px;
+            margin-bottom: 0;
             image-rendering: pixelated;
         }
 
@@ -51,20 +51,20 @@
             display: flex;
             justify-content: space between;
             align-items: center;
-            width: 100%;
+            width: calc(100% + 2px);
+            margin-left: -1px;
+            box-sizing: border-box;
             margin-bottom: 3px;
         }
 
         .screen-label {
             display: block;
             height: 36px;
-            width: auto;
+            width: 112.5px;
             max-width: none;
+            flex: 0 0 112.5px;
             margin-left: auto;
             margin-right: 0;
-            flex-shrink: 0;
-            object-fit: contain;
-            object-position: right center;
             image-rendering: pixelated;
         }
 

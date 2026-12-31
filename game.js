@@ -511,7 +511,25 @@ function gameLoop() {
     const screenLabel = document.getElementById("screenLabel");
 
     if (screenLabel.getAttribute("src") !== labelPath) {
-        screenLabel.src = labelPath; 
+
+        screenLabel.src = labelPath;
+
+        // transparent space in pngs
+
+        const visibleRightEdge = {
+            "title screen.png": 43,
+            "death screen.png": 46,
+            "win screen.png": 37,
+            "level 1.png": 32,
+            "level 2.png": 32,
+            "level 3.png": 40
+        };
+
+        const rightPadding = 50 - visibleRightEdge[labelFile];
+
+        screenLabel.style.transform =
+        `translateX(${rightPadding * 2.25}px)`;
+
     }
 
     // title screen
