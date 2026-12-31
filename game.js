@@ -405,7 +405,7 @@ function gameLoop() {
 
         // title
 
-        if (itleImage.complete && titleImage.naturalWidth > 0) {
+        if (titleImage.complete && titleImage.naturalWidth > 0) {
             ctx.drawImage(titleImage, 2, 6, 40, 11, 300, 150, 400, 110);
         }
 
