@@ -170,7 +170,7 @@ function updateScreenSize() {
     screenSizeDisplay.replaceChildren();
 
     const resolution =
-    `${window.screen.width}x${window.screen.height}`;
+    `${window.innerWidth}x${window.innerHeight}`;
 
     for (const character of resolution) {
 
