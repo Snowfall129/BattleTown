@@ -461,7 +461,7 @@ function gameLoop() {
 
         // leave :(
 
-        if (leaveImageImage.complete && playImage.naturalWidth > 0) {
+        if (leaveImage.complete && playImage.naturalWidth > 0) {
             ctx.drawImage(
                 playImage,
                 9, 10, 24, 5,
