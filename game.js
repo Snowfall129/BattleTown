@@ -245,8 +245,6 @@ let lastShotTime = Date.now();
 
 // platforms location & size
 
-// that one update code line once again
-
 const platforms = [
 
     // first platform
@@ -392,7 +390,7 @@ let runAnimationTimer = 0;
 
 const runAnimationFrameDelay = 6;
 
-// 67 update running animation
+// update running animation
 
 function updateRunAnimation() {
 
